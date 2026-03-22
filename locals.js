@@ -45,7 +45,7 @@ I18N.conf = {
      * 导入仓库 /new/import
      * ...
      */
-    rePagePath: /^\/($|home|dashboard|feed|copilot|spark|signup|account_verifications|login\/oauth|login|logout|sessions?|password_reset|orgs|explore|topics|notifications\/subscriptions|notifications|watching|stars|issues|pulls|repos|search|trending|showcases|new\/(import|project)|new|import|settings\/(profile|admin|appearance|accessibility|notifications|billing|emails|security_analysis|security-log|security|auth|sessions|keys|ssh|gpg|organizations|enterprises|blocked_users|interaction_limits|code_review_limits|repositories|codespaces|models|codespaces\/allow_permissions|deleted_repositories|packages|copilot|pages|replies|installations|apps\/authorizations|reminders|sponsors-log|apps|(?:personal-access-|)tokens|developers|applications\/new|applications|connections\/applications|education\/benefits)|settings|installations\/new|marketplace|apps|account\/(organizations\/new|choose|upgrade|billing\/history)|projects|redeem|discussions|collections|sponsors|sponsoring|github-copilot\/(signup|free_signup|code-review-waitlist|pro)|codespaces|developer\/register|features|security|sitemap|education|mcp)|^\/users\/[^\/]+\/(projects|packages|succession\/invitation)/,
+    rePagePath: /^\/($|home|dashboard|feed|copilot|spark|signup|account_verifications|login\/oauth|login|logout|sessions?|password_reset|orgs|explore|topics|notifications\/subscriptions|notifications|watching|stars|issues|pulls|repos|search|trending|showcases|new\/(import|project)|new|import|settings\/(profile|admin|appearance|accessibility|notifications|billing|emails|security_analysis|security-log|security|auth|sessions|keys|ssh|gpg|organizations|enterprises|blocked_users|interaction_limits|code_review_limits|repositories|codespaces|models|codespaces\/allow_permissions|deleted_repositories|packages|copilot|pages|replies|installations|apps\/authorizations|reminders|sponsors-log|apps|(?:personal-access-|)tokens|developers|applications\/new|applications|connections\/applications|education\/benefits)|settings|installations\/new|marketplace|apps|account\/(organizations\/new|choose|upgrade|billing\/history)|projects|redeem|discussions|collections|sponsors|sponsoring|github-copilot\/(signup|free_signup|code-review-waitlist|pro)|codespaces|developer\/register|features|security|sitemap|education|mcp|move_work\/new)|^\/users\/[^\/]+\/(projects|packages|succession\/invitation)/,
 
     // 仓库路径
     rePagePathRepo: /^\/[^\/]+\/[^\/]+\/(issues|pulls|pull|tree|watchers|stargazers|new|edit|delete|upload|find|models|wiki|branches|discussions|activity|rules|releases|packages|tags|labels|milestones?|compare|commit|blob|blame|actions(\/metrics\/(usage|performance))?|runs|deployments|security|pulse|community|forks|fork|import|graphs\/(contributors|community|traffic|commit-activity|code-frequency)|network$|network\/(dependencies|dependents|updates|members)|settings\/(access|code_review_limits|interaction_limits|branches|branch_protection_rules|tag_protection|rules|actions|models\/access-policy|hooks|copilot\/(code_review|coding_agent)|environments|codespaces|pages|security_analysis|dependabot_rules|keys|secrets|variables|installations|notifications|key_links)|settings|transfer|projects\/new|projects|pkgs|contribute|subscription|invitations|codespaces|attestations|custom-properties|reported_content|agents|tasks)/,
@@ -3505,6 +3505,15 @@ I18N["zh-CN"]["payment-module"] = { // 通用账单及支付信息模块
             "You have not added a payment method.": "您尚未添加支付方式。",
 
         "Payment information": "支付信息",
+            "Confirm removing payment method": "确认移除支付方式",
+            "Removing the payment method will result in your user account losing access to paid features and services billed against this payment method.": "移除支付方式将导致您的用户账户失去访问与该支付方式相关的付费功能和服务。",
+            "Important considerations:": "重要注意事项：",
+            "Instead of removing, you can edit and add a different payment method to your account in order to continue to use paid features and avoid any product interruptions.": "您可以选择编辑并添加不同的支付方式到您的账户，以继续使用付费功能并避免任何产品中断。",
+            "Removing the payment method does not impact any other settings and configurations for your account.": "移除支付方式不会影响您的账户的其他设置和配置。",
+            "Once removed, you can add another payment method at anytime to resume using paid features and services.": "移除后，您可以随时添加另一个支付方式以继续使用付费功能和服务。",
+            "Remove payment method": "移除支付方式",
+
+
             "Pay with": "支付方式：",
                 "Loading payment information…": "正在加载支付信息…",
 
@@ -4436,6 +4445,8 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
         // 高级请求分析 https://github.com/settings/billing/premium_requests_usage
             "Usage analytics for premium requests in your personal account.": "在您的个人账户中针对高级请求的使用分析。",
 
+            "Get premium request usage report": "获取高级请求使用报告",
+
             "Billed premium requests": "计费高级请求",
                 "Increase your budget": "提高您的预算",
                     "to use premium requests beyond your included request limit.": "以便在超出包含请求额度后继续使用。",
@@ -4460,9 +4471,15 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
 
         // 预算和警报 https://github.com/settings/billing/budgets
            "Account budgets": "账户预算",
+                "Included usage alerts:": "包含用量警报：",
                 "New budget": "新建",
                 // "On": "开",
                 // "Off": "关",
+                "Turn on included usage email alerts": "开启包含用量电子邮件警报",
+                    "This includes Actions, Git LFS, Packages, and Codespaces": "这包括 Actions、Git LFS、Packages 和 Codespaces。",
+                "Turn off included usage email alerts": "关闭包含用量电子邮件警报",
+                    "This includes Actions, Git LFS, Packages, and Codespaces": "这包括 Actions、Git LFS、Packages 和 Codespaces。",
+
                 "Stop usage": "停止使用",
                 "Yes": "是",
                 "spent": "支出",
@@ -4498,6 +4515,8 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
                 "SKU-level budget": "SKU 级预算",
                     "Select": "选择",
                     "Select an item": "选择项目",
+                "Bundled premium requests budget": "捆绑高级请求预算",
+                    "Set a budget for all SKUs that consume premium requests": "为所有消耗高级请求的 SKU 设置预算",
 
             "Next: Configure budget": "下一步：配置预算",
 
@@ -4624,6 +4643,9 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
                 "You don't have an active coupon.": "您没有有效的优惠券。",
                 "* Discount only applies for GitHub Pro": "* 优惠仅限 GitHub Pro。",
 
+            "You are about to remove the billing information for this account. This will also remove your current payment information.": "您即将删除此账户的账单信息。这将同时删除您的当前支付信息。",
+            "Are you sure you want to do this?": "您确定要继续此操作吗？",
+
             "Additional information": "附加信息",
                 "Add specific contact or tax information to your receipts, like your full business name, VAT/GST identification number, or address of record here. We’ll make sure it shows up on every receipt.": "在您的收据上添加具体的联系方式或税务信息，例如您的企业全称、VAT/GST 识别号码或记录地址。我们将确保它显示在每张收据上。",
                 "Add information": "添加信息",
@@ -4662,6 +4684,11 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
 
         // 支付历史 https://github.com/account/billing/history
             "Amounts shown in USD": "以美元显示的金额",
+            "Amount": "金额",
+            "Receipt": "收据",
+            "Success": "成功",
+            "Refund": "退款",
+            "Declined": "已拒绝",
 
         // 其他账单 https://github.com/settings/billing/subscriptions
             // [/In addition to your personal account, you manage (\d+) organizations?./, "除个人账户外，您还可以管理 $1 个组织。"],
@@ -5073,6 +5100,7 @@ I18N["zh-CN"]["settings/education/benefits"] = {  // 设置 - 账单和计划（
         "GitHub Education": "GitHub 教育",
 
         "Free GitHub developer resources for students and teachers": "为学生和教师提供免费的 GitHub 开发者资源",
+        "Get Copilot for free, 180 monthly Codespaces hours for cloud coding, unlimited private repositories with GitHub Pro or Team, and dozens of premium tools in the Student Developer Pack.": "免费获取 Copilot，每月 180 小时 Codespaces 云编码时间，无限私有仓库（GitHub Pro 或 Team），以及学生开发者包中的数十种高级工具。",
 
         "Education Benefits": "教育福利",
             "Complete a teacher or student application to unlock tools and resources for your educational journey.": "完成教师或学生申请，解锁教育旅程所需的工具和资源。",
@@ -5639,6 +5667,10 @@ I18N["zh-CN"]["settings/organizations"] = { // 设置 - 组织
         // Organizations 组织 https://github.com/settings/organizations
             "You are not a member of any organizations.": "您暂无任何组织。",
 
+            "Move to an organization": "移至组织",
+            "Your personal account cannot be converted to an organization. You must create a new organization and transfer your repositories and projects to it instead. You can then rename your personal account and the organization if you want your organization to have the same name that you are currently using for your personal account.": "您的个人账户无法转换为组织。您必须创建一个新组织，并将您的仓库和项目转移到其中。然后，如果您希望组织与您当前用于个人账户的名称相同，您可以重命名个人账户和组织。",
+            "Move work to an organization": "将工作移至组织",
+
             "Owner": "所有者",
             "Member": "成员",
             "Compare plans": "比较计划",
@@ -5654,6 +5686,13 @@ I18N["zh-CN"]["settings/organizations"] = { // 设置 - 组织
             "You will no longer be able to create or modify gists owned by the converted personal account": "您将无法再创建或修改已转换的个人账户所拥有的代码片段",
             "create a new personal account": "创建一个新的个人账户",
             "The total amount of collaborators across private repositories will be the total amount of seats for the organization": "跨私人仓库的协作者总数将是该组织的席位总数",
+
+            "Move your work into an organization": "将您的工作移至组织",
+            "What do you want to move?": "您想要移动什么？",
+            "Select all": "全选",
+            "You do not have any projects": "您没有项目",
+            "Save and continue": "保存并继续",
+            "Return to your personal profile": "返回您的个人资料",
 
     },
     "regexp": [ // 正则翻译
@@ -5675,6 +5714,8 @@ I18N["zh-CN"]["settings/organizations"] = { // 设置 - 组织
         },
     },
 };
+
+I18N["zh-CN"]["move_work/new"] = I18N["zh-CN"]["settings/organizations"]; // 将工作移至组织
 
 I18N["zh-CN"]["settings/enterprises"] = { // 设置 - 企业版
     "static": { // 静态翻译
@@ -6018,6 +6059,11 @@ I18N["zh-CN"]["settings/models"] = {
         "Models paid usage": "使用付费模型",
             "If enabled, usage beyond the free tier will be billed per token based on model pricing from your Models budget.": "如果启用，超出免费额度的使用将根据您模型预算中的模型定价按令牌计费。",
             "Models pricing": "模型价格",
+
+            "Enabled": "启用",
+            "Allow Models paid usage": "允许使用付费模型",
+            "Disabled": "禁用",
+            "Use models with rate limits": "使用带有速率限制的模型",
 
             "To enable Models paid usage, a payment method is needed.": "要启用付费模型，需要添加支付方式。",
                 "Add payment method": "添加支付方式",
@@ -9636,6 +9682,7 @@ I18N["zh-CN"]["repository/pull_issue_public"] = { // 仓库 - 议题和拉取请
 
                 "Development": "进展",
                     "Successfully merging this pull request may close these issues.": "成功合并此拉取请求可能会关闭这些议题。",
+                    "None yet": "暂无",
                     "Successfully merging a pull request may close this issue.": "成功合并一个拉取请求可能会关闭此议题。",
                     // 下拉
                     "Link an issue from this repository": "关联来自此仓库的议题",
@@ -15382,6 +15429,10 @@ I18N["zh-CN"]["repository/security"] = { // 仓库 - 安全页面
                 "Code scanning for private repositories is part of GitHub Advanced Security": "私有仓库的代码扫描是 GitHub 高级安全的一部分", //组织仓库
                 "Contact sales": "联系销售", //组织仓库
 
+                "Code scanning is not enabled": "代码扫描未启用",
+                "Code scanning helps you find and fix vulnerabilities and coding errors.": "代码扫描帮助您发现和修复漏洞和编码错误。",
+                "Enable code scanning": "启用代码扫描",
+
             "Secret scanning alerts •": "机密扫描警报 •",
                 "Get notified when a secret is pushed to this repository": "当机密被推送到仓库时得到通知",
                 "Enable in settings": "在设置中启用",
@@ -15447,6 +15498,11 @@ I18N["zh-CN"]["repository/security"] = { // 仓库 - 安全页面
             "Dependabot alerts are disabled.": "Dependabot 警报已禁用。",
             "To receive Dependabot alerts, you must first enable Dependabot alerts in": "要接收 Dependabot 警报，必须首先启用 Dependabot 警报",
             "this repository’s settings": "在仓库的设置中",
+
+            "Malware": "恶意软件",
+            "Malware alerts": "恶意软件警报",
+
+            "Vulnerabilities": "漏洞",
 
             "Welcome to Dependabot alerts!": "欢迎使用 Dependabot 警报！",
             "Dependabot alerts track security vulnerabilities that apply to your repository's dependencies. As alerts are created, they’ll appear here.": "Dependabot 警报跟踪适用于仓库依赖项的安全漏洞。一旦创建警报后，它们将显示在此处。",
@@ -15568,16 +15624,28 @@ I18N["zh-CN"]["repository/security"] = { // 仓库 - 安全页面
                         "Attack Vector": "攻击载体",
                             "Network": "网络",
                             "Local": "本地",
+                            "Learn more about attack vector": "了解更多关于攻击载体的信息",
                         "Attack Complexity": "攻击复杂性",
+                        "Learn more about attack complexity": "了解更多关于攻击复杂性的信息",
                         "Attack Requirements": "攻击要求",
                         "Privileges Required": "所需权限",
+                        "Learn more about privileges required": "了解更多关于所需权限的信息",
                             "None": "无",
                         "User interaction": "用户交互",
                             "Required": "必须",
+                        "User Interaction": "用户交互",
+                        "Learn more about user interaction": "了解更多关于用户交互的信息",
+                        "Scope": "范围",
+                        "Unchanged": "未改变",
+                        "Changed": "已改变",
+                        "Learn more about scope": "了解更多关于范围的信息",
                     "Vulnerable System Impact Metrics": "脆弱系统影响指标",
                         "Confidentiality": "保密性",
+                        "Learn more about confidentiality": "了解更多关于保密性的信息",
                         "Integrity": "完整性",
+                        "Learn more about integrity": "了解更多关于完整性的信息",
                         "Availability": "可利用性",
+                        "Learn more about availability": "了解更多关于可用性的信息",
                     "Subsequent System Impact Metrics": "后续系统影响指标",
                     "Learn more about base metrics": "了解更多关于基础指标的信息",
 
@@ -15811,6 +15879,39 @@ I18N["zh-CN"]["repository/security"] = { // 仓库 - 安全页面
             "clearing filters": "清除过滤器",
             "to view all of this repository's secret alerts.": "以查看此仓库的所有机密警报。",
             "Your repository doesn't have any unresolved secrets.": "您的仓库没有任何未解决的机密。",
+            "Filter": "筛选",
+            "Advanced filters": "高级筛选",
+            "Qualifier": "限定词",
+            "Operator": "操作",
+            "Value": "值",
+            "Campaign": "活动",
+            "Has": "包含",
+            "Is": "是",
+            "is": "是",
+            "No": "否",
+            "Resolution": "解决",
+            "Secret Type": "机密类型",
+            "Text": "文本",
+            "is one of": "之中的",
+            "is not one of": "不是之中的",
+            "Enter a text": "输入文本",
+            "Add a filter": "添加筛选器",
+            "Apply": "应用",
+            "Make a selection": "选择",
+            "Select items": "选择项目",
+            "Filter values": "筛选值",
+            "Has sort": "排序",
+            "Recently Updated": "最近更新",
+            "Least Recently Updated": "最早更新",
+            "Has is": "包含是",
+            "Publicly leaked": "公开泄露",
+            "Multi-repository": "多仓库",
+            "False": "否",
+            "Has validity": "包含有效性",
+            "Discard changes?": "放弃更改？",
+            "You have unsaved changes. Are you sure you want to discard them?": "您有未保存的更改。您确定要放弃它们吗？",
+            "Keep editing": "继续编辑",
+            "Close and discard": "关闭并放弃",
 
             // 具体某条信息 https://github.com/<user-name>/<repo-name>/security/secret-scanning/<id>
                 "detected a": "检测到",
@@ -15875,7 +15976,11 @@ I18N["zh-CN"]["repository/security"] = { // 仓库 - 安全页面
             "Title *": "标题 *",
             "CVE identifier": "CVE 标识符",
                 "Request CVE ID later": "稍后请求 CVE ID",
+                "After you create your draft advisory, GitHub can assign a CVE ID to your repository security advisory prior to public disclosure. Once you publish the advisory, GitHub publishes the CVE details.": "在您创建安全公告草案后，GitHub 可以在公开披露之前为您的仓库安全公告分配一个 CVE ID。一旦您发布公告，GitHub 会发布 CVE 详情。",
                 "I have an existing CVE ID": "我有一个现有的 CVE ID",
+                "Existing CVE": "现有 CVE",
+                "Not applicable": "不适用",
+                "This security advisory does not require a CVE ID or is not eligible for one. You can still publish your advisory without a CVE.": "此安全公告不需要 CVE ID 或不符合申请条件。您仍然可以发布公告，而不使用 CVE。",
             "Description *": "描述 *",
 
             "Affected products": "受影响的产品",
@@ -16092,6 +16197,8 @@ I18N["zh-CN"]["repository-insights-menu"] = { // 仓库 -> 洞察 - 公共部分
             "Actions Performance Metrics": "操作数据看板",
             "Actions usage metrics": "操作使用情况",
             "Actions performance metrics": "操作数据看板",
+            "Total minutes across all workflows in this repository for current month": "此仓库当前月份所有工作流的分钟数总和",
+            "Total job runs across all workflows in this repository for current month": "此仓库当前月份所有工作流的作业运行次数总和",
 
             "People": "成员", //组织仓库
 
@@ -16237,6 +16344,8 @@ I18N["zh-CN"]["repository/pulse"] = { // 仓库 -> 洞察 - 统计
 
 I18N["zh-CN"]["repository/graphs/contributors"] = { // 仓库 -> 洞察 - 贡献者
     "static": { // 静态翻译
+
+        "We don't have enough data to generate this graph": "我们没有足够的数据来生成此图表",
 
         // 贡献者 /<user-name>/<repo-name>/graphs/contributors
             "Loading contributions…": "载入贡献者…",
@@ -16913,14 +17022,23 @@ I18N["zh-CN"]["repository/network"] = { // 仓库 -> 洞察 - 网络图
 
             "The repository network shows the 100 most recently pushed forks.": "仓库网络图显示最近推送的 100 个复刻。",
 
+
+            "Timeline of the most recent commits to this repository and its network ordered by most recently pushed to and updated daily.": "最近提交到此仓库的时间轴及其网络图按最近推送和每日更新的顺序排序。",
+
             "Loading graph data": "加载网络图数据",
             "Keyboard shortcuts available": "可用的键盘快捷键",
+
+            "Last updated less than a minute ago.": "最近更新不到一分钟。",
 
             "Sorry, your browser doesn’t support the <canvas> element.": "抱歉，您的浏览器不支持 <canvas> 元素。",
 
     },
     "regexp": [ // 正则翻译
         ...I18N["zh-CN"]["repository-public"]["regexp"],
+
+        // The repository network shows the 50 most recently pushed forks.
+        [/The repository network shows the (\d+) most recently pushed forks./, "仓库网络图显示最近推送的 $1 个复刻。"],
+
     ],
     "title": {
         "regexp": [
@@ -25465,6 +25583,7 @@ I18N["zh-CN"]["orgs/settings/projects"] = { // 组织设置 - 计划 - 项目
                 "If enabled, members with admin permissions on a project can make the project public or private. If disabled, only organization owners can make the project public or private. All projects are private by default.": "如果启用，在项目上有管理权限的成员可以将项目设为公开或私有。如果禁用，则只有组织所有者可以将项目设为公开或私有。默认情况下，所有项目都是私有的。",
 
             "Welcome to projects": "欢迎来到项目！",
+
                 "Built like a spreadsheet, project tables give you a live canvas to filter, sort, and group issues and pull requests. Tailor them to your needs with custom fields and saved views.": "项目表格的构造类似电子表格，为您提供了一个实时画布，可用于筛选、排序和分组问题及拉取请求。您可以使用自定义字段和保存的视图，根据自身需求对其进行定制。",
 
             "Recommended templates": "推荐模板",
@@ -26450,9 +26569,11 @@ I18N["zh-CN"]["projects"] = { // 项目页面(含仓库项目)
 
         // 仓库 项目页面  /<user-name>/<repo-name>/projects >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
             "Welcome to projects": "欢迎访问项目",
+            "Welcome to Projects": "欢迎访问项目",
             "No open projects": "无已打开的项目",
             "No open project templates": "无已打开的项目模板",
             "Built like a spreadsheet, project tables give you a live canvas to filter, sort, and group issues and pull requests. Tailor them to your needs with custom fields and saved views.":"项目表格就像电子表格一样构建，为您提供实时画布，用于筛选、排序和分组问题及拉取请求。您可以根据需求自定义字段并保存视图。",
+            "Built to be flexible and adaptable, Projects gives you a live canvas to filter, sort, and group issues and pull requests in a table, board, or roadmap. Tailor them to your needs with custom fields, saved views, workflows, and insights.": "构建灵活且适应性强的项目，为您提供实时画布，用于筛选、排序和分组问题及拉取请求。您可以根据需求自定义字段、保存视图、工作流和洞察。",
             "This repository doesn't have any projects yet": "该仓库目前没有任何项目",
             "Create a project": "创建一个项目",
             "Provide quick access to relevant projects.":"为相关项目提供便捷访问",
@@ -28025,6 +28146,11 @@ I18N["zh-CN"]["repository/actions/metrics/performance"] = {
 
         "Row Actions": "更多", // 暂译
         "View usage": "查看使用情况",
+
+        "Average run time of jobs in this repository for current month": "此仓库当前月份所有作业的平均运行时长",
+        "Average queue time of jobs in this repository for current month": "此仓库当前月份所有作业的平均等待时长",
+        "Failure rate across jobs in this repository for current month": "此仓库当前月份所有作业的失败率",
+        "Total minutes used across failed jobs in this repository for current month": "此仓库当前月份所有作业的失败次数",
     },
     "regexp": [
         ...I18N["zh-CN"]["repo-actions-merics-public"]["regexp"],
