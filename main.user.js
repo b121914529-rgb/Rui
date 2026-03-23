@@ -313,7 +313,7 @@
         const isSession = document.body.classList.contains("session-authentication");
         const isHomepage = pathname === '/' && site === 'github';
         const isProfile = document.body.classList.contains("page-profile") || metaLocation === '/<user-name>';
-        const isRepository = /\/<user-name>\/<repo-name>/.test(metaLocation) || rePagePathRepo.test(pathname);
+        const isRepository = /\/<user-name>\/<repo-name>/.test(metaLocation) || (rePagePathRepo.test(pathname) && !/^\/(?:orgs|organizations)\//.test(pathname));
         const isOrganization = /\/<org-login>/.test(metaLocation) || /^\/(?:orgs|organizations)/.test(pathname) || rePagePathOrg.test(pathname);
 
         // 核心判断逻辑 ============================================
