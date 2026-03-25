@@ -181,7 +181,7 @@
                     return [...addedNodes]; // 将新增节点转换为数组
                 }
                 // 处理属性和文本内容变更的情况
-                return (type === 'attributes' || (type === 'characterData' && pageConfig.characterData))
+                return (type === 'attributes' || type === 'characterData')
                     ? [target] // 否则，仅处理目标节点
                     : [];
             })
