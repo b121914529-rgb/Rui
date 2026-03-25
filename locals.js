@@ -51,10 +51,10 @@ I18N.conf = {
     rePagePathRepo: /^\/[^\/]+\/[^\/]+\/(issues|pulls|pull|tree|watchers|stargazers|new|edit|delete|upload|find|models|wiki|branches|discussions|activity|rules|releases|packages|tags|labels|milestones?|compare|commit|blob|blame|actions(\/metrics\/(usage|performance))?|runs|deployments|security|pulse|community|forks|fork|import|graphs\/(contributors|community|traffic|commit-activity|code-frequency)|network$|network\/(dependencies|dependents|updates|members)|settings\/(access|code_review_limits|interaction_limits|branches|branch_protection_rules|tag_protection|rules|actions|models\/access-policy|hooks|copilot\/(code_review|coding_agent)|environments|codespaces|pages|security_analysis|dependabot_rules|keys|secrets|variables|installations|notifications|key_links)|settings$|transfer|projects\/new|projects|pkgs|contribute|subscription|invitations|codespaces|attestations|custom-properties|reported_content|agents|tasks)/,
 
     // 组织路径
-    rePagePathOrg: /^\/[^\/]+\/[^\/]+\/(repositories\/new|repositories|sponsoring|discussions|projects|packages|teams|new-team|people|outside-collaborators|pending_collaborators|dashboard|billing_managers\/new|invitations?|settings\/(profile|billing|licensing|roles|member_privileges|teams|import-export|blocked_users|interaction_limits|code_review_limits|moderators|repository-defaults|rules|codespaces|copilot|actions|hooks|discussions|packages|pages|projects|security_analysis|security|dependabot_rules|domains|secrets|variables|oauth_application_policy|installations|personal-access-token|reminders|sponsors-log|audit-log|deleted_repositories|applications\/new|applications|apps\/new|apps|publisher|policies\/repositories)|topics|domain\/new|audit-log\/event_settings|billing\/(history|plans)|policies\/applications)|^\/[^\/]+\/(enterprise_plan|sponsoring|plan)/,
+    rePagePathOrg: /^\/[^\/]+\/[^\/]+\/(repositories\/new|repositories|sponsoring|discussions|projects|packages|teams|new-team|people|outside-collaborators|pending_collaborators|dashboard|billing_managers\/new|invitations?|settings\/(profile|billing|licensing|roles|org_roles|org_role_assignments|member_privileges|teams|import-export|blocked_users|interaction_limits|code_review_limits|moderators|repository-defaults|rules|codespaces|copilot|actions|hooks|discussions|packages|pages|projects|security_analysis|security|dependabot_rules|domains|secrets|variables|oauth_application_policy|installations|personal-access-token|reminders|sponsors-log|audit-log|deleted_repositories|applications\/new|applications|apps\/new|apps|publisher|policies\/repositories)|topics|domain\/new|audit-log\/event_settings|billing\/(history|plans)|policies\/applications)|^\/[^\/]+\/(enterprise_plan|sponsoring|plan)/,
 
     // 特定页面，启用`字符数据`监测
-    characterDataPage: ['repository/new', 'repository/edit', 'new', 'new/import', 'orgs/repositories/new', 'repository/blob', 'repository/pull', 'marketplace', 'homepage', 'repository/issues', 'repository/commit', 'copilot', 'spark', 'repository/settings/rules'],
+    characterDataPage: ['repository/new', 'repository/edit', 'new', 'new/import', 'orgs/repositories/new', 'repository/blob', 'repository/pull', 'marketplace', 'homepage', 'repository/issues', 'repository/commit', 'copilot', 'spark', 'repository/settings/rules', 'orgs/settings/policies/repositories'],
 
     // 特定页面，忽略突变元素规则
     ignoreMutationSelectorPage: {
@@ -4286,12 +4286,15 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
                             "Included premium requests": "包含高级请求",
                             "Free usage**": "免费使用**",
                                 "100% off per month": "100%减免/每月",
-
+                        "Showing currently applied usage and credits for your organization.": "显示您组织当前的使用情况和额度。", // 组织
                         "* Included usage is an approximate amount based on current pricing.": "* 所包含的用量是基于当前定价的预估值。",
                         "** GitHub Packages usage is free for public packages. For details on free Actions usage, see": "** GitHub 软件包对公共包的使用是免费的。有关 GitHub Actions 免费使用的详细信息，请参阅",
                         "Free use of GitHub Actions": "Github Actions 的免费使用",
 
             "Next payment due": "下一次应付款",
+            "Open repository usage options": "打开仓库使用选项",
+
+            "Something went wrong": "出错了",
 
             "Subscriptions": "订阅",
                 "Manage subscriptions": "管理订阅",
@@ -4957,6 +4960,12 @@ I18N["zh-CN"]["settings/billing"] = { // 设置 - 账单和计划
             [/([\d,+]) included Actions minutes \(~(\$\d+\.\d+) off\*\)/, "$1 操作分钟数（~$2 减免*）"],
             [/~(\$\d+\.\d+) off\*/, "~$1 减免*"],
             [/~(\$\d+(\.\d+)?) off/, "~$1 减免"],
+
+            // 5 GB included Actions and Packages storage GBs
+            [/(\d+) GB included Actions and Packages storage GBs/, "$1 GB 操作和软件包存储 GB"],
+
+            // 4 Organization budgets
+            [/(\d+) budgets?/, "$1 预算"],
 
             [/([\d,+]) included Actions minutes/, "$1 操作分钟数"],
             [/(\d+) GB included Actions storage/, "$1 GB 操作存储"],
@@ -25033,6 +25042,7 @@ I18N["zh-CN"]["orgs/settings/policies/repositories"] = { // 组织设置 - 策�
             "Select": "选择",
             "Targeting criteria": "筛选条件",
             "No repository targets have been added yet.": "尚未添加仓库目标。",
+            "No repository targets have been added yet": "尚未添加仓库目标",
             "Prevent renaming of target repositories": "防止重命名目标仓库",
             "When checked, target repositories can only be renamed by those with bypass permission.": "选中后，目标仓库只能由具有绕过权限的成员重命名。",
             "Add target": "添加目标",
@@ -25041,8 +25051,16 @@ I18N["zh-CN"]["orgs/settings/policies/repositories"] = { // 组织设置 - 策�
             "Exclude by pattern": "排除模式",
 
             "Which policies should be applied?": "哪些策略应被应用？",
+            "Show additional settings": "显示额外设置",
             "Restrict visibility": "限制可见性",
+            "Mirror": "镜像",
+            "License": "许可证",
+            "No repository targets have been added yet.": "尚未添加仓库目标。",
             "New repositories and visibility changes are limited to specified visibilities, unless the actor is on the allow list.": "新仓库和可见性变更仅限于指定的可见性，除非参与者在允许列表中。",
+            "Anyone on the internet can see this repository. You choose who can commit.": "任何人都可以查看此仓库。您选择谁可以提交。",
+            "Enterprise members can see this repository. You choose who can commit.": "企业成员可以查看此仓库。您选择谁可以提交。",
+            "You choose who can see and commit to this repository.": "您选择谁可以查看和提交到此仓库。",
+            "Internal": "内部",
             "Restrict creations": "限制创建",
             "Only allow users on the allow list to create repositories.": "仅允许允许列表中的用户创建仓库。",
             "Restrict deletions": "限制删除",
@@ -25098,12 +25116,177 @@ I18N["zh-CN"]["orgs/settings/roles"] = { // 组织设置 - 仓库角色
             "Custom roles": "自定义角色",
                 "Create a role": "创建角色",
                 "Create custom roles with GitHub Enterprise": "使用 GitHub 企业版创建自定义角色",
+                "Start free for 30 days": "免费试用 30 天",
                     "Enterprise accounts offer organizations more granular control over permissions by allowing you to configure up to five custom repository roles. This enables greater control over who and how your users access code and data in your organization.": "企业账户允许配置最多五个自定义仓库角色，从而为企业提供更细粒度的权限控制。这样就能更好地控制组织内用户访问代码和数据。",
+                    "Enterprise accounts offer organizations more granular control over permissions by allowing you to configure up to 20 custom repository roles. This enables greater control over who and how your users access code and data in your organization.": "企业账户允许配置最多二十个自定义仓库角色，从而为企业提供更细粒度的权限控制。这样就能更好地控制组织内用户访问代码和数据。",
                 "Try GitHub Enterprise": "试用 GitHub 企业版",
 
     },
     "regexp": [ // 正则翻译
         ...I18N["zh-CN"]["orgs-public"]["regexp"],
+    ],
+};
+
+I18N["zh-CN"]["orgs/settings/org_roles"] = { // 组织设置 - 组织角色
+    "static": { // 静态翻译
+        ...I18N["zh-CN"]["orgs-settings-menu"]["static"],
+
+        // 组织角色 /organizations/<org-login>/settings/org_roles
+            "Organization roles are used to grant access to specific organization and repository settings. Repository permissions are granted across every repository in the organization.": "组织角色用于授予对特定组织和仓库设置的访问权限。仓库权限适用于组织中的每个仓库。",
+            "All-repository read": "所有仓库只读",
+            "Grants read access to all repositories in the organization.": "授予对组织中所有仓库的读取权限。",
+            "All-repository write": "所有仓库可写",
+            "Grants write access to all repositories in the organization.": "授予对组织中所有仓库的可写权限。",
+            "All-repository triage": "所有仓库分级",
+            "Grants triage access to all repositories in the organization.": "授予对组织中所有仓库的分级权限。",
+            "All-repository maintain": "所有仓库维护",
+            "Grants maintenance access to all repositories in the organization.": "授予对组织中所有仓库的维护权限。",
+            "All-repository admin": "所有仓库管理员",
+            "Grants admin access to all repositories in the organization.": "授予对组织中所有仓库的管理员权限。",
+            "Apps manager": "应用管理员",
+            "Grants the ability to manage all GitHub Apps owned by an organization.": "授予管理组织所有 GitHub 应用的能力。",
+            "CI/CD Admin": "CI/CD 管理员",
+            "Grants admin access to manage Actions policies, runners, runner groups, network configurations, secrets, variables, and usage metrics for an organization.": "授予管理组织 Actions 策略、运行器、运行器组、网络配置、秘密、变量和使用指标的能力。",
+            "Security manager": "安全管理员",
+            "Grants the ability to manage security policies, security alerts, and security configurations for an organization and all its repositories.": "授予管理组织安全策略、安全警报和安全配置的能力。",
+
+            "Show role permissions": "显示角色权限",
+            "Hide role permissions": "隐藏角色权限",
+            "Base repository role:": "基础仓库角色：",
+            "Triage": "分级",
+            "Maintain": "维护",
+            "Admin": "管理员",
+            "Read": "只读",
+            
+            "Issue and Pull Request": "议题和拉取请求",
+                "• Assign or remove a user": "• 分配或移除用户",
+                "• Add or remove a label": "• 添加或移除标签",
+                "• Remove an assigned user": "• 移除已分配的用户",
+                "• Remove a label": "• 移除标签",
+            "Issue": "议题",
+                "• Close an issue": "• 关闭议题",
+                "• Mark an issue as a duplicate": "• 将议题标记为重复",
+                "• Reopen a closed issue": "• 重新打开已关闭的议题",
+                "• Set an issue type": "• 设置议题类型",
+            "Pull Request": "拉取请求",
+                "• Close a pull request": "• 关闭拉取请求",
+                "• Reopen a closed pull request": "• 重新打开已关闭的拉取请求",
+                "• Request a pull request review": "• 请求拉取请求审查",
+            "• Set milestones": "• 设置里程碑",
+            "• View code quality alerts": "• 查看代码质量警报",
+            "• View code scanning alerts": "• 查看代码扫描警报",
+            "• Dismiss or reopen Dependabot alerts": "• 关闭或重新打开 Dependabot 警报",
+            "• View Dependabot alerts": "• 查看 Dependabot 警报",
+            "• Dismiss or reopen code quality alerts": "• 关闭或重新打开代码质量警报",
+            "• Dismiss or reopen code scanning alerts": "• 关闭或重新打开代码扫描警报",
+            "• Close a discussion": "• 关闭讨论",
+            "• Convert issues to discussions": "• 将议题转换为讨论",
+            "• Create a discussion category": "• 创建讨论分类",
+            "• Delete a discussion": "• 删除讨论",
+            "• Delete a discussion comment": "• 删除讨论评论",
+            "• Edit category on a discussion": "• 编辑讨论分类",
+            "• Edit a discussion category": "• 编辑讨论分类",
+            "• Edit a discussion comment": "• 编辑讨论评论",
+            "• Award and revoke discussion badges": "• 授予和撤销讨论徽章",
+            "• Reopen a discussion": "• 重新打开讨论",
+            "• Mark or unmark discussion answers": "• 标记或取消标记讨论答案",
+            "• Hide or unhide discussion comments": "• 隐藏或取消隐藏讨论评论",
+            "• Manage repository Actions secrets": "• 管理仓库操作机密",
+            "• Manage repository Actions variables": "• 管理仓库操作变量",
+            "• Create a protected tag": "• 创建受保护标签",
+            "• Edit repository announcement banners": "• 编辑仓库公告横幅",
+            "• Edit repository metadata": "• 编辑仓库元数据",
+            "• Manage pull request merging settings": "• 管理拉取请求合并设置",
+            "• Manage GitHub Page settings": "• 管理 GitHub 页面设置",
+            "• Manage project settings": "• 管理项目设置",
+            "• Manage wiki settings": "• 管理 Wiki 设置",
+            "• Manage topics": "• 管理主题",
+            "• Push commits to protected branches": "• 推送到受保护分支",
+            "• Set interaction limits": "• 设置交互限制",
+            "• Set the social preview": "• 设置社交预览",
+            "• Bypass branch protections": "• 绕过分支保护",
+            "• Delete a protected tag": "• 删除受保护标签",
+            "• Edit repository custom properties values at the repository level": "• 编辑仓库自定义属性值",
+            "• Edit repository rules": "• 编辑仓库规则",
+            "• Manage deploy keys": "• 管理部署密钥",
+            "• Manage webhooks": "• 管理 Web 钩子",
+            "• Delete code scanning analyses": "• 删除代码扫描分析",
+            "• Dismiss, reopen, or assign secret scanning alerts": "• 关闭、重新打开或分配秘密扫描警报",
+            "• View secret scanning alerts": "• 查看秘密扫描警报",
+            "• Manage repository environments, environment secrets and variables": "• 管理仓库环境、环境机密和变量",
+            "• Manage repository Actions runners": "• 管理仓库操作运行器",
+            "• Manage repository Actions policies": "• 管理仓库操作策略",
+            "• Delete an issue": "• 删除议题",
+            "• View organization Actions usage metrics": "• 查看组织操作使用指标",
+            "• Manage organization Actions secrets": "• 管理组织操作机密",
+            "• Manage organization Actions policies": "• 管理组织操作策略",
+            "• Manage organization Actions variables": "• 管理组织操作变量",
+            "• Edit organization hosted compute network configurations": "• 编辑组织托管计算网络配置",
+            "• Manage organization hosted runner custom images": "• 管理组织托管运行器自定义镜像",
+            "• Manage organization runners and runner groups": "• 管理组织运行器和运行器组",
+            "• Bypass code scanning alert dismissal requests": "• 绕过代码扫描警报解除请求",
+            "• Bypass Dependabot alert dismissal requests": "• 绕过 Dependabot 警报解除请求",
+            "• Bypass secret scanning alert closure requests": "• 绕过秘密扫描警报关闭请求",
+            "• Review and manage secret scanning bypass requests": "• 审查和管理秘密扫描绕过请求",
+            "• Review and manage secret scanning alert dismissal requests": "• 审查和管理秘密扫描警报解除请求",
+            "• Review code scanning alert dismissal requests": "• 审查代码扫描警报解除请求",
+            "• Review Dependabot alert dismissal requests": "• 审查 Dependabot 警报解除请求",
+            "• View code scanning alert dismissal requests": "• 查看代码扫描警报解除请求",
+            "• View Dependabot alert dismissal requests": "• 查看 Dependabot 警报解除请求",
+
+            "Merge Queue": "合并队列",
+                "• Request a solo merge": "• 请求单独合并",
+                "• Jump to the front of the queue": "• 跳到队列最前面",
+
+            "Apps and automation": "应用和自动化",
+                "• Create organization owned integrations": "• 创建组织拥有的集成",
+                "• Edit organization owned integrations": "• 编辑组织拥有的集成",
+                "• Delete organization owned integrations": "• 删除组织拥有的集成",
+                "• View all organization owned integrations": "• 查看所有组织拥有的集成",
+
+            "All read permissions plus…": "所有读取权限加上…",
+    },
+    "regexp": [ // 正则翻译
+        ...I18N["zh-CN"]["orgs-public"]["regexp"],
+    ],
+};
+
+I18N["zh-CN"]["orgs/settings/org_role_assignments"] = { // 组织设置 - 组织角色分配
+    "static": { // 静态翻译
+        ...I18N["zh-CN"]["orgs-settings-menu"]["static"],
+
+         // I18N["zh-CN"]["orgs/settings/org_roles"]
+        ...I18N["zh-CN"]["orgs/settings/org_roles"]["static"],
+
+        // 组织角色分配 /organizations/<org-login>/settings/org_role_assignments
+            "Assign teams or people an organization role": "分配团队或人员一个组织角色",
+            "No organization roles assigned": "没有组织角色分配",
+            "No": "没有",
+            "organization": "组织",
+            "roles assigned": "角色分配",
+            "Organization": "组织",
+            "roles have not been assigned to any": "角色没有分配给任何",
+            "users or teams": "用户或团队",
+            "Assign role": "分配角色",
+
+            "Organization roles are used to grant access to subsets of organization settings to teams and members.": "组织角色用于授予对组织设置子集的访问权限给团队和成员。",
+            "Learn more about organization roles": "了解更多关于组织角色的信息",
+            "Assign role to": "分配角色给",
+            "Select user or team": "选择用户或团队",
+            "Group teams": "分组团队",
+            "Select role": "选择角色",
+
+            "Please select an actor and role to assign.": "请选择一个演员和角色来分配。",
+
+    },
+    "regexp": [ // 正则翻译
+        ...I18N["zh-CN"]["orgs-public"]["regexp"],
+
+        // Users 1 of 1
+        [/Users (\d+) of (\d+)/, "用户 $1 中的 $2"],
+
+        // 8 roles
+        [/8 roles/, "8 个角色"],
     ],
 };
 
@@ -25196,6 +25379,23 @@ I18N["zh-CN"]["orgs/settings/member_privileges"] = { // 组织设置 - 成员权
                         "Base permission updated to \"Read\" for projects.": "项目的基本权限已更新为 “只读”。",
                         "Base permission updated to \"Write\" for projects.": "项目的基本权限已更新为 “可写”。",
                         "Base permission updated to \"Admin\" for projects.": "项目的基本权限已更新为 “管理员”。",
+                
+                "Projects created by members will default to the selected role below.": "成员创建的项目将默认为下面选定的角色。",
+
+                "App access requests": "应用访问请求",
+                    "Choose who can request GitHub or OAuth apps to use with resources in this organization": "选择谁可以请求 GitHub 或 OAuth 应用使用该组织的资源",
+                    "Members and outside collaborators": "成员和外部协作者",
+                    "Both members and outside collaborators can request apps for this organization.": "成员和外部协作者都可以请求应用使用该组织。",
+                    "Members only": "仅成员",
+                    "Members can request apps, while outside collaborators cannot.": "成员可以请求应用，而外部协作者不能。",
+                    "Disable app access requests": "禁用应用访问请求",
+                    "Neither members nor outside collaborators can request apps.": "成员和外部协作者都不能请求应用。",
+
+                "Allow repository admins to install GitHub Apps for their repositories.": "允许仓库管理员为他们的仓库安装 GitHub 应用",
+                    "Repository admins will be able to install and configure GitHub Apps on their repositories without requesting first, if the app doesn't require organization or repository administration permissions.": "仓库管理员将能够安装和配置 GitHub 应用到他们的仓库，而不需要先请求，如果应用不需要组织或仓库管理权限。",
+
+                "No access": "无访问权限",
+                    "Members will only be able to see projects that are made public. To give an organization member additional access, they can be added as part of a team or as a collaborator.": "成员只能看到公开项目。要赋予组织成员更多访问权限，可以将其添加为团队成员或协作者。",
 
                 "Pages creation": "页面创建",
                     "Members will be able to publish sites with only the selected access controls.": "成员将能够发布仅只有选定的访问控制的站点。",
