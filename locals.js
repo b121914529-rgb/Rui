@@ -48,7 +48,7 @@ I18N.conf = {
     rePagePath: /^\/($|home|dashboard|feed|copilot|spark|signup|account_verifications|login\/oauth|login|logout|sessions?|password_reset|orgs|explore|topics|notifications\/subscriptions|notifications|watching|stars|issues|pulls|repos|search|trending|showcases|new\/(import|project)|new|import|settings\/(profile|admin|appearance|accessibility|notifications|billing|emails|security_analysis|security-log|security|auth|sessions|keys|ssh|gpg|organizations|enterprises|blocked_users|interaction_limits|code_review_limits|repositories|codespaces|models|codespaces\/allow_permissions|deleted_repositories|packages|copilot|pages|replies|installations|apps\/authorizations|reminders|sponsors-log|apps|(?:personal-access-|)tokens|developers|applications\/new|applications|connections\/applications|education\/benefits)|settings|installations\/new|marketplace|apps|account\/(organizations\/new|choose|upgrade|billing\/history)|projects|redeem|discussions|collections|sponsors|sponsoring|github-copilot\/(signup|free_signup|code-review-waitlist|pro)|codespaces|developer\/(register|thanks)|features|security|sitemap|education|mcp|move_work\/new)|^\/users\/[^\/]+\/(projects|packages|succession\/invitation)/,
 
     // 仓库路径
-    rePagePathRepo: /^\/[^\/]+\/[^\/]+\/(issues|pulls|pull|tree|watchers|stargazers|new|edit|delete|upload|find|models|wiki|branches|discussions|activity|rules|releases|packages|tags|labels|milestones?|compare|commit|blob|blame|actions(\/metrics\/(usage|performance))?|runs|deployments|security|pulse|community|forks|fork|import|graphs\/(contributors|community|traffic|commit-activity|code-frequency)|network$|network\/(dependencies|dependents|updates|members)|settings\/(access|code_review_limits|interaction_limits|branches|branch_protection_rules|tag_protection|rules|actions|models\/access-policy|hooks|copilot\/(code_review|coding_agent)|environments|codespaces|pages|security_analysis|dependabot_rules|keys|secrets|variables|installations|notifications|key_links)|settings$|transfer|projects\/new|projects|pkgs|contribute|subscription|invitations|codespaces|attestations|custom-properties|reported_content|agents|tasks)/,
+    rePagePathRepo: /^\/[^\/]+\/[^\/]+\/(issues|pulls|pull|tree|watchers|stargazers|new|edit|delete|upload|find|models|wiki|branches|discussions|activity|rules|releases|packages|tags|labels|milestones?|compare|commit|blob|blame|actions(\/metrics\/(usage|performance))?|runs|deployments|security|pulse|community|forks|fork|import|graphs\/(contributors|community|traffic|commit-activity|code-frequency)|network$|network\/(dependencies|dependents|updates|members)|settings\/(access|code_review_limits|interaction_limits|branches|branch_protection_rules|tag_protection|rules|actions|models\/access-policy|hooks|copilot\/(code_review|coding_agent|memory)|environments|codespaces|pages|security_analysis|dependabot_rules|keys|secrets|variables|installations|notifications|key_links)|settings$|transfer|projects\/new|projects|pkgs|contribute|subscription|invitations|codespaces|attestations|custom-properties|reported_content|agents|tasks)/,
 
     // 组织路径
     rePagePathOrg: /^\/[^\/]+\/[^\/]+\/(repositories\/new|repositories|sponsoring|discussions|projects|packages|teams|new-team|people|outside-collaborators|pending_collaborators|dashboard|billing_managers\/new|invitations?|settings\/(profile|billing|licensing|roles|org_roles|org_role_assignments|member_privileges|teams|import-export|blocked_users|interaction_limits|code_review_limits|moderators|repository-defaults|rules|codespaces|copilot|actions|hooks|discussions|packages|pages|projects|security_analysis|security|dependabot_rules|domains|secrets|variables|oauth_application_policy|installations|personal-access-token|reminders|sponsors-log|audit-log|deleted_repositories|applications\/new|applications|apps\/new|apps|publisher|policies\/repositories)|topics|domain\/new|audit-log\/event_settings|billing\/(history|plans)|policies\/applications)|^\/[^\/]+\/(enterprise_plan|sponsoring|plan)/,
@@ -1679,6 +1679,9 @@ I18N["zh-CN"]["public"] = { // 公共区域翻译
             "Summary": "摘要",
             "Copy head branch name to clipboard": "复制头分支名称到剪贴板",
             "Edit title": "编辑标题",
+            "New session": "新任务",
+            "Models": "模型",
+            "Auto": "自动",
 
     },
     "regexp": [ // 正则翻译
@@ -1687,6 +1690,9 @@ I18N["zh-CN"]["public"] = { // 公共区域翻译
         [/Chatting with (\d+) attachments?/, "附加 $1 个附件"],
         //[/Public code references from 4 repositories/, ""],
         [/Public code references from (\d+) repositor(y|ies)/, "公共代码，引用自 $1 个仓库"],
+
+        // New session in Nehemiazrads/pyrogram
+        [/New session in ([^ ]+)\/([^ ]+)/, "在 $1/$2 中创建新任务"],
         [/(\d+) references?/, "$1 条引用"],
         [/(\d+) lines? \((\d+) loc\) ·/, "$1 行（$2 非空行）·"],  // loc = 代码行（line of code）= 行数 - 空行数（lines - blank lines）
         [/Using the GitHub API to search for issues assigned to user ([^ ]+)/, "使用 GitHub API 搜索分配给用户 $1 的议题"],
@@ -8262,6 +8268,7 @@ I18N["zh-CN"]["repository-public"] = { // 仓库 - 公共部分
             "Some checks haven't completed yet": "部分检查还未完成",
             "Started": "开始于",
             "— This check has started...": "— 检查已开始...",
+            "— Waiting to run this check...": "— 等待运行此检查...",
 
             "Jump to bottom": "跳到底部", //小屏模式
             "Forked from": "复刻自", // 同上（发行版未登录页面）
@@ -8298,6 +8305,8 @@ I18N["zh-CN"]["repository-public"] = { // 仓库 - 公共部分
             "Move to inbox": "移动到收件箱",
             "Save": "保存",
             "Unsave": "未保存",
+
+            "Memory": "记忆",
 
             // 评论框头部栏 (议题 & 拉取请求)
                 "Contributor": "贡献者",
@@ -9740,6 +9749,7 @@ I18N["zh-CN"]["repository/pull_issue_public"] = { // 仓库 - 议题和拉取请
                     "User": "用户",
                     "No projects": "无项目",
 
+                "Not ready": "未准备好",
                 "Milestone": "里程碑",
                     "No milestone": "无里程碑",
                     //下拉
@@ -11116,7 +11126,7 @@ I18N["zh-CN"]["repository/pull"] = { // 仓库 - 某个拉取请求页面
 
             "No unresolved conversations": "没有未解决的对话",
                 "There aren't yet any conversations on this pull request.": "此拉取请求尚无任何对话。",
-
+            "Not planning to merge?": "不打算合并？",
             "This pull request is still a work in progress": "此拉取请求仍在进行中",
                 "Ready for review": "准备审核",
                 "Draft pull requests cannot be merged.": "拉取请求草案不能合并。",
@@ -11522,6 +11532,7 @@ I18N["zh-CN"]["repository/pull"] = { // 仓库 - 某个拉取请求页面
                     "Submit feedback and approve merging these changes.": "提交反馈意见并批准合并这些更改。",
                     "Pull request authors can’t approve their own pull request.": "拉取请求作者无法批准自己的拉取请求。",
                     "Only users with explicit access to this repository may approve pull requests": "只有对这个仓库有明确访问权限的用户才能批准拉取请求",
+                    "Only users who did not collaborate with the coding agent will satisfy review requirements.": "只有未与编程智能体合作的用户才能满足审查要求。",
                 "Request changes": "请求更改",
                     "Submit feedback suggesting changes.": "请求更改，并提出更改反馈意见。",
                     "Submit feedback that must be addressed before merging.": "提交合并前必须解决的反馈意见",
@@ -11802,6 +11813,14 @@ I18N["zh-CN"]["repository/pull"] = { // 仓库 - 某个拉取请求页面
 
         "Mention \@copilot in a comment to make changes to this pull request.": "在评论中提及 @copilot 以对该拉取请求进行更改。",
 
+        "Customizable line height": "可定制的行高",
+        "The default line height has been increased for improved accessibility. You can choose to enable a more compact line height from the view settings menu.": "默认行高已增加，以提高可访问性。您可以从视图设置菜单中选择启用更紧凑的行高。",
+        "Enable compact line height": "启用紧凑行高",
+
+        "Open diff view settings": "打开差异视图设置",
+        "Open overview panel": "打开概览面板",
+        "Open comments panel": "打开评论面板",
+
 
     },
     "regexp": [ // 正则翻译
@@ -11868,6 +11887,12 @@ I18N["zh-CN"]["repository/pull"] = { // 仓库 - 某个拉取请求页面
 
         [/(\d+) in progress checks?/, "$1 个正在进行的检查"],
         [/(\d+) in progress(es)?/, "$1 个正在进行的检查"],
+
+        // 1 pending review
+        [/(\d+) pending review/, "$1 个等待审查"],
+
+         //  6 queued
+        [/(\d+) queued/, "$1 个排队"],
         [/(\d+) skipped and (\d+) successful checks?/, "$1 个跳过, $2 个成功检查"],
         [/(\d+) successful and (\d+) failing checks?/, "$1 个成功, $2 个失败检查"],
         [/(\d+) skipped, (\d+) successful, and (\d+) failing checks?/, "$1 个跳过, $2 个成功, $3 个失败检查"],
@@ -16238,6 +16263,22 @@ I18N["zh-CN"]["repository/tasks"] = {
 
         "This pull request was merged. To continue iterating,": "此拉取请求已合并。若要继续迭代，",
             "start a new session": "请开始一个新会话",
+
+        "premium requests": "高级请求",
+        "In progress": "进行中",
+        "Continue in Copilot CLI": "在 Copilot CLI 中继续",
+        "Open in VS Code": "在 VS Code 中打开",
+        "Open in VS Code Insiders": "在 VS Code Insiders 中打开",
+        "Checkout with GitHub CLI": "使用 GitHub CLI 签出",
+        "Create a codespace": "创建代码空间",
+        "Checkout with GitHub Desktop": "使用 GitHub Desktop 签出",
+        "premium": "高级",
+        "requests": "请求",
+        "Copilot is working…": "Copilot 正在工作…",
+        "Steer active session while agent is working": "在代理工作时引导活跃任务",
+        "Copy session link": "复制任务链接",
+        "Today": "今天",
+        "Attach an image": "上传图像",
     },
     "regexp": [
         [/View (\d+) files?/, "查看 $1 个文件"],
@@ -19048,12 +19089,29 @@ I18N["zh-CN"]["repository/settings/copilot/code_review"] = {
         "No rulesets set up for automated reviews": "尚无设置自动代码审查的规则集",
         "Create a ruleset to automate code reviews for pull requests targeting your default branch": "创建一个规则集，自动代码审查针对您的默认分支的拉取请求",
         "Create ruleset for default branch": "创建针对默认分支的规则集",
+
+        "Copilot Code review": "Copilot 代码审查",
+        "Manage Copilot code review automations": "管理 Copilot 代码审查自动化",
+        "Use rulesets to automatically request reviews and more.": "使用规则集自动请求审查和更多。",
+        "No rulesets": "无规则集",
+        "Automate Copilot code reviews": "自动化 Copilot 代码审查",
+        "View all rulesets": "查看所有规则集",
+        "Automated code reviews on push": "推送时自动代码审查",
+
+        "Exempt roles, teams, agents, and apps from this ruleset by adding them to the bypass list.": "通过将角色、团队、代理和应用添加到旁路列表，使其免受此规则集的约束。",
+
     },
     "regexp": [
         // 1 repository ruleset
         [/(\d+) repository rulesets?/, "$1 仓库规则集"],
         // 3 branch rules • targeting 1 branch
         [/(\d+) branch rules? • targeting (\d+) branch(?:es)?/, "$1 分支规则 • 针对 $2 分支"],
+
+        // 1 ruleset
+        [/(\d+) ruleset(?:s)?/, "$1 规则集"],
+
+        // 3 Copilot code review rules • targeting 1 branch
+        [/(\d+) Copilot code review rules? • targeting (\d+) branch(?:es)?/, "$1 Copilot 代码审查规则 • 针对 $2 分支"],
     ],
     "title": {
         "regexp": [
@@ -19122,6 +19180,39 @@ I18N["zh-CN"]["repository/settings/copilot/coding_agent"] = {
 
             "Use of Copilot coding agent is subject to the": "使用 Copilot 编程智能体需遵守",
                 "pre-release terms": "预发行条款",
+
+            "With Copilot coding agent, developers can delegate tasks to Copilot, freeing them to focus on the creative, complex, and high-impact work that matters most. Assign a task to Copilot, wait for the agent to request review, then leave feedback on the pull request to iterate.": "借助 Copilot 编程智能体，开发者可以将任务委托给 Copilot，从而有更多时间专注于最重要的创造性、复杂和高影响力的工作。只需将任务分配给 Copilot，等待请求代码审查，然后在拉取请求上留下反馈，进行迭代即可。",
+
+            "You can configure Copilot coding agent for other users with access to this repository, but you won't be able to assign tasks to Copilot because you don't have a Copilot Pro, Copilot Pro+, Copilot Business or Copilot Enterprise license.": "您可以为其他具有此仓库访问权限的用户配置 Copilot 编程智能体，但由于您没有 Copilot Pro、Copilot Pro+、Copilot Business 或 Copilot Enterprise 许可证，因此无法向 Copilot 分配任务。",
+
+            "Limit Copilot coding agent's Internet access to only allow access to allowlisted locations": "限制 Copilot 编程智能体的互联网访问权限，仅允许访问允许列表中的位置",
+            "Allow access to locations frequently used to install tools, packages, and dependencies.": "允许访问常用于安装工具、软件包和依赖项的位置。",
+
+            "Actions workflow approval": "操作工作流审批",
+                "Require approval for workflow runs": "要求审批工作流运行",
+                "When Copilot pushes changes, require approval from a maintainer with write access before Actions workflows are run.": "当 Copilot 推送更改时，要求具有写入权限的维护者批准，在操作工作流运行之前。",
+                "Allowing GitHub Actions workflows to run without approval may allow unreviewed code written by Copilot to gain write access to your repository or access your GitHub Actions secrets.": "允许 GitHub 操作工作流在没有批准的情况下运行，可能会允许 Copilot 编写的未经审查的代码获得写入权限到您的仓库或访问您的 GitHub 操作机密。",
+
+            "Validation tools": "验证工具",
+            "Configure which tools Copilot coding agent uses to validate its work and iterate before requesting human review.": "配置 Copilot 编程智能体使用哪些工具来验证其工作并迭代，在请求人工审查之前。",
+            "CodeQL code scanning": "CodeQL 代码扫描",
+                "Use CodeQL to scan for security vulnerabilities.": "使用 CodeQL 扫描安全漏洞。",
+            "Copilot code review": "Copilot 代码审查",
+                "Use Copilot code review to identify code quality issues.": "使用 Copilot 代码审查来识别代码质量问题。",
+            "Secret scanning": "秘密扫描",
+                "Scan for accidentally committed secrets and credentials.": "扫描意外提交的秘密和凭据。",
+            "Dependency vulnerability checks": "依赖项漏洞检查",
+                "Check new dependencies against the GitHub Advisory Database for known vulnerabilities.": "检查新依赖项与 GitHub 安全公告数据库中的已知漏洞。",
+
+            "With MCP, you can extend the capabilities of Copilot coding agent by connecting it to other tools and services. The": "使用 MCP，您可以通过将其连接到其他工具和服务，来扩展 Copilot 编程智能体的功能。",
+            "MCP servers are enabled by default.": "MCP 服务器默认启用。",
+            "You can configure your own MCP servers by adding JSON configuration below. MCP servers can optionally access secrets defined in the repository's": "您可以通过添加 JSON 配置来配置自己的 MCP 服务器。MCP 服务器可以选择访问仓库中定义的",
+            "environment.": "环境。",
+            "Learn more about configuring MCP servers.": "了解更多关于配置 MCP 服务器的信息。",
+
+            "Copilot memory": "Copilot 记忆",
+            "No memories found": "没有找到记忆",
+            "This repository has no memories or you have insufficient access to manage them.": "此仓库没有记忆，或者您没有足够的权限管理它们。",
     },
     "regexp": [
         [/(\d+) rules?/, "$1 规则"],
@@ -19131,6 +19222,15 @@ I18N["zh-CN"]["repository/settings/copilot/coding_agent"] = {
             "Copilot coding agent": "Copilot 编程智能体",
         },
     },
+};
+
+I18N["zh-CN"]["repository/settings/copilot/memory"] = { // 仓库设置 - Copilot 记忆
+    "static": {
+        ...I18N["zh-CN"]["repository/settings/copilot/coding_agent"]["static"],
+    },
+    "regexp": [
+        ...I18N["zh-CN"]["repository/settings/copilot/coding_agent"]["regexp"],
+    ],
 };
 
 I18N["zh-CN"]["repository/settings/environments"] = { // 仓库设置 - 环境 /<user-name>/<repo-name>/settings/environment
@@ -29789,5 +29889,22 @@ I18N["zh-CN"]["repository/agents"] = {
 
         "Customize environment": "自定义环境",
         "Configure": "自定义配置",
+
+        "Sessions": "任务",
+        "Active": "活跃",
+        "Completed": "已完成",
+
+        "There are no sessions yet": "还没有任务",
+        "There are no completed sessions": "还没有完成的任务",
+        "Let agents work independently in the background to complete tasks, and then monitor their progress.": "让代理在后台独立完成任务，然后监控他们的进度。",
+
+        "Models": "模型",
+        "Auto": "自动",
+
+        "Memories": "记忆",
+
+        "Attach an image": "上传图像",
+
+        "created": "创建于",
     },
 };
