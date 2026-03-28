@@ -1846,6 +1846,12 @@ I18N["zh-CN"]["public"] = { // 公共区域翻译
             all = minute ? minute + '分' + second + '秒' : second + '秒';
             return (prefix ? all + '之内' : all);
         }],
+        /**
+         * <relative-time prefix="Today at "> 等在 Shadow 内渲染的整句（如 Today at  03:35，多余空白已归一）
+         * 静态词条 "Today at" 无法整句命中；须 enable_RegExp，且 main.user.js 中 transTimeElement 需对 shadow 文案调用 transText
+         */
+        [/^Today at (\d{1,2}:\d{2}(?::\d{2})?(?: [AP]M)?)$/i, "今天 $1"],
+        [/^Yesterday at (\d{1,2}:\d{2}(?::\d{2})?(?: [AP]M)?)$/i, "昨天 $1"],
 
         // 其他翻译
         [/to enable two-factor authentication as an additional security measure. Your activity on GitHub includes you in this requirement. You will need to enable two-factor authentication on your account before ([^ ]+), or be restricted from account actions./, "启用双因素身份验证（2FA）作为额外安全措施。您在 GitHub 上的活动让您接收到此要求。您将需要在 $1 前启用双因素身份验证，否则会被限制账户操作。"],
@@ -11821,6 +11827,8 @@ I18N["zh-CN"]["repository/pull"] = { // 仓库 - 某个拉取请求页面
         "Open overview panel": "打开概览面板",
         "Open comments panel": "打开评论面板",
 
+        "Positive Feedback": "正面反馈",
+        "Negative Feedback": "负面反馈",
 
     },
     "regexp": [ // 正则翻译
@@ -13741,6 +13749,7 @@ I18N["zh-CN"]["repository/actions"] = { // 仓库 - 操作页面
             "GitHub-hosted runners": "GitHub 托管的运行器",
                 // [/(\d+) available runners?/, "$1 个可用运行器"],
                 "Larger GitHub-hosted runners": "大型 GitHub 托管运行程序",
+                "More Runner list item actions": "更多运行器列表项操作",
                 "Unprovisioned": "未配置",
                 "Team & Enterprise": "团队与企业",
                 "Sizes up to:": "尺寸可达：",
@@ -13782,6 +13791,10 @@ I18N["zh-CN"]["repository/actions"] = { // 仓库 - 操作页面
             "All jobs": "所有作业",
                 "Filter by job status": "由作业状态筛选",
                     "Filter by status": "状态筛选",
+                    "All": "全部",
+                    "Successful": "成功",
+                    "Failed": "失败",
+                    "Timed out": "已超时",
             "Jobs": "作业",
             "Run details": "运行详情",
             "Usage": "运用",
@@ -16279,6 +16292,13 @@ I18N["zh-CN"]["repository/tasks"] = {
         "Copy session link": "复制任务链接",
         "Today": "今天",
         "Attach an image": "上传图像",
+
+        "What would you like to do next?": "您接下来想做什么？",
+        "sessions": "任务",
+        "Older": "更早",
+        "Draft": "草稿",
+        "Merged": "已合并",
+        "The session has been archived successfully.": "任务已成功存档。",
     },
     "regexp": [
         [/View (\d+) files?/, "查看 $1 个文件"],
@@ -17333,6 +17353,11 @@ I18N["zh-CN"]["repository/settings"] = { // 仓库设置 - 通常 /<user-name>/<
                 "Enabling this setting will require contributors to sign off on commits made through GitHub’s web interface. Signing off is a way for contributors to affirm that their commit complies with the repository's terms, commonly the": "启用此设置将要求贡献者签署通过 GitHub 的 Web 界面所做的提交。签署是贡献者确认他们的提交符合仓库条款的一种方式，通常是",
                 "Developer Certificate of Origin (DCO)": "开发者来源证书（DCO）",
                 "Learn more about signing off on commits": "了解更多关于签署提交的信息",
+
+            "Allow comments on individual commits": "允许对单个提交进行评论",
+            "Enabling this setting will allow anyone who can view this repository to add": "启用此设置将允许任何人查看此仓库以添加",
+            "commit comments": "提交评论",
+            ". Existing commit comments are not affected by this setting and will remain viewable, editable, and deletable.": "现有的提交评论不受此设置影响，将保持可查看、可编辑和可删除。",
 
             "This setting is enabled on the upstream repository. Disabling this setting may block commits from being merged upstream.": "此设置在上游仓库中启用。禁用此设置可能会阻止提交向上游合并。",
 
@@ -19137,6 +19162,11 @@ I18N["zh-CN"]["repository/settings/copilot/coding_agent"] = {
         "Internet access": "访问互联网",
             "Ensure that the agent only accesses approved network resources during code generation and execution.": "确保智能体在代码生成和执行过程中只访问已批准的网络资源。",
                 "Learn more about customizing network access": "了解更多",
+            
+            "With Copilot coding agent, developers can delegate tasks to Copilot, freeing them to focus on the creative, complex, and high-impact work that matters most. Assign a task to Copilot, wait for the agent to request review, then leave feedback on the pull request to iterate.": "借助 Copilot 编程智能体，开发者可以将任务委托给 Copilot，从而有更多时间专注于最重要的创造性、复杂和高影响力的工作。只需将任务分配给 Copilot，等待请求代码审查，然后在拉取请求上留下反馈，进行迭代即可。",
+            "With": "借助",
+            "Copilot coding agent": "Copilot 编程智能体",
+            ", developers can delegate tasks to Copilot, freeing them to focus on the creative, complex, and high-impact work that matters most. Assign a task to Copilot, wait for the agent to request review, then leave feedback on the pull request to iterate.": "开发者可以将任务委托给 Copilot，从而有更多时间专注于最重要的创造性、复杂和高影响力的工作。只需将任务分配给 Copilot，等待请求代码审查，然后在拉取请求上留下反馈，进行迭代即可。",
 
             "Enable firewall": "启用防火墙",
                 "Recommended": "推荐",
@@ -19213,6 +19243,9 @@ I18N["zh-CN"]["repository/settings/copilot/coding_agent"] = {
             "Copilot memory": "Copilot 记忆",
             "No memories found": "没有找到记忆",
             "This repository has no memories or you have insufficient access to manage them.": "此仓库没有记忆，或者您没有足够的权限管理它们。",
+
+            "With MCP, you can extend the capabilities of": "使用 MCP，您可以扩展功能",
+            "by connecting it to other tools and services. The": "将其连接到其他工具和服务",
     },
     "regexp": [
         [/(\d+) rules?/, "$1 规则"],
@@ -29873,8 +29906,8 @@ I18N["zh-CN"]["mcp"] = {
 };
 
 I18N["zh-CN"]["repository/agents"] = {
-    "static": {
-        // 介绍页面
+    "static": Object.assign({}, I18N["zh-CN"]["repository/tasks"].static, {
+        // 介绍页面（以下覆盖或与 tasks 并存，agents/pull 与 tasks 会话页共用 tasks 词条）
         "Copilot Coding Agent handles routine tasks so you can focus on core work": "Copilot 编程智能体处理例行任务，让您专注于核心工作",
             "Save time by offloading testing, dependency upgrades, migrations and maintenance to agents. Create pull requests from Copilot Chat, CLI, IDEs or assign an Issue to Copilot to get started.": "将测试、依赖项升级、迁移和维护等工作交给智能体处理，节省您的时间。您可以通过 Copilot Chat、命令行、IDE 创建拉取请求，或直接将议题分配给 Copilot 来开始使用。",
                 "View Copilot Coding Agent capabilities": "查看 Copilot 编程智能体功能",
@@ -29906,5 +29939,6 @@ I18N["zh-CN"]["repository/agents"] = {
         "Attach an image": "上传图像",
 
         "created": "创建于",
-    },
+    }),
+    "regexp": (I18N["zh-CN"]["repository/tasks"].regexp || []).slice(),
 };

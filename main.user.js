@@ -389,14 +389,19 @@
     }
 
     /**
-     * transTimeElement 函数：翻译时间元素文本内容。
-     * @param {Element} el - 需要翻译的元素。
+     * transTimeElement 函数：翻译时间元素文本内容（如 &lt;relative-time&gt; 的 shadow 内文案）。
+     * 先去掉英文日期常见的 leading「on」，再走 transText（含 static / regexp，与 locals.js 中 Today at 等规则一致）。
+     * @param {Element|null} el - shadowRoot 或等价容器。
      */
     function transTimeElement(el) {
+        if (!el) return;
         const text = el.childNodes.length > 0 ? el.lastChild.textContent : el.textContent;
-        const translatedText = text.replace(/^on/, "");
-        if (translatedText !== text) {
-            el.textContent = translatedText;
+        if (!text) return;
+        const stripped = text.replace(/^on/, "");
+        const t = transText(stripped);
+        const out = t !== false ? t : stripped;
+        if (out !== text) {
+            el.textContent = out;
         }
     }
 
