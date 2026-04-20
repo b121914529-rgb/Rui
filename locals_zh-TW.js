@@ -54,7 +54,7 @@ I18N.conf = {
     rePagePathOrg: /^\/[^\/]+\/[^\/]+\/(repositories\/new|repositories|sponsoring|discussions|projects|packages|teams|new-team|people|outside-collaborators|pending_collaborators|dashboard|billing_managers\/new|invitations?|settings\/(profile|billing|roles|member_privileges|teams|import-export|blocked_users|interaction_limits|code_review_limits|moderators|repository-defaults|rules|codespaces|copilot|actions|hooks|discussions|packages|pages|projects|security_analysis|security|dependabot_rules|domains|secrets|variables|oauth_application_policy|installations|personal-access-token|reminders|sponsors-log|audit-log|deleted_repositories|applications\/new|applications|apps\/new|apps|publisher|policies\/repositories)|topics|domain\/new|audit-log\/event_settings|billing\/(history|plans)|policies\/applications)|^\/[^\/]+\/(enterprise_plan|sponsoring)/,
 
     // 特定頁面，啟用`字符數據`監測
-    characterDataPage: ['repository/new', 'repository/edit', 'new', 'new/import', 'orgs/repositories/new', 'repository/blob', 'repository/pull', 'marketplace', 'homepage', 'repository/issues', 'repository/commit', 'copilot', 'spark', 'repository/settings/rules'],
+    characterDataPage: ['repository/new', 'repository/edit', 'new', 'new/import', 'orgs/repositories/new', 'repository/blob', 'repository/pull', 'marketplace', 'homepage', 'repository/issues', 'repository/commit', 'copilot', 'spark', 'repository/settings/rules', 'pulls'],
 
     // 特定頁面，忽略突變元素規則
     ignoreMutationSelectorPage: {
@@ -749,6 +749,12 @@ I18N["zh-TW"]["public"] = { // 公共區域翻譯
             "You can also": "您也可以",
             "view this object as it appeared at the time of the comment": "查看此對象在評論時的狀態",
 
+            // 臨時信息
+            "On April 24 we'll start using GitHub Copilot interaction data for AI model training unless you opt out.": "除非您選擇退出，否則我們將於 4 月 24 日開始使用 GitHub Copilot 的交互數據來訓練 AI 模型。",
+                "Review this update": "查看此更新",
+                "and manage your preferences in your": "並管理您的偏好在",
+                "GitHub account settings": "GitHub 賬戶設置",
+
 
         "Your issues": "您的議題",
         "Your pull requests": "您的拉取請求",
@@ -846,6 +852,8 @@ I18N["zh-TW"]["public"] = { // 公共區域翻譯
                         "other:": "其他：",
                 "Organization Custom Instructions": "組織自定義指令",
                     "Organization administrators can apply custom instructions across all Copilot chats in github.com.": "組織管理員可以在 GitHub.com 的所有 Copilot 聊天中應用自定義指令。",
+                "New Pull Requests Dashboard": "新版拉取請求儀表板",
+                    "The updated pull requests overview (github.com/pulls) introduces saved views, smart default filters, and enhanced search, making it easier to organize and find pull requests across your repos, teams, and orgs. Once enabled, please refresh to see the changes.": "更新後的拉取請求概覽（github.com/pulls）引入了保存的視圖、智能默認過濾器和增強的搜索功能，使您更輕鬆地組織並查找倉庫、團隊和組織中的拉取請求。啟用後，請刷新以查看更改。",
                 "New Dashboard Experience": "新儀表板體驗",
                     "The updated home dashboard introduces enhanced agent workflows, making it easier to create and manage agent sessions, issues, and pull requests directly from your personalized dashboard. Once enabled, please refresh to see the changes.": "更新後的主頁儀表板引入了增強的智能體工作流，使您可以更輕鬆地直接從個性化儀表板創建和管理智能體會話、議題和拉取請求。啟用後，請刷新以查看更改。",
                 "Rich Jupyter Notebook Diffs": "Jupyter Notebook 的豐富差異視圖",
@@ -883,6 +891,7 @@ I18N["zh-TW"]["public"] = { // 公共區域翻譯
         // 狀態設置對話框
         // 出現位置: 個人資料頁, Gist 個人主頁, 倉庫頁右上角個人圖標下拉菜單
             "Edit status": "編輯狀態",
+            "What's happening": "發生了什麼",
             "What's happening?": "發生了什麼？",
 
             "Suggestions": "建議",
@@ -896,6 +905,7 @@ I18N["zh-TW"]["public"] = { // 公共區域翻譯
                 "I may be slow to respond.": "我的回覆可能比較慢。",
 
             "Clear status": "清除狀態",
+                "Expiration": "有效期",
                 "Never": "永不",
                 "in 30 minutes": "30 分鐘",
                 "in 1 hour": "1 小時",
@@ -904,8 +914,10 @@ I18N["zh-TW"]["public"] = { // 公共區域翻譯
                 "after this week": "本週之後",
                 "after a month": "本月之後",
                 "How long until this status will automatically clear.": "多久後狀態自動清除。",
+                "Your status will be cleared after the selected time.": "在所選時間後，您的狀態將被清除。",
             "Visible to": "可見",
                 "Everyone": "任何人",
+                    "Limit status visibility to a single organization.": "將狀態可見範圍限制為單個組織。",
                     "Scope status visibility to a single organization.": "將狀態可視範圍擴大到單個組織。",
             "Filter emoji": "篩選表情符號",
                 "Search results": "篩選結果",
@@ -1525,6 +1537,7 @@ I18N["zh-TW"]["public"] = { // 公共區域翻譯
                         "Choose a repository to chat about.": "選擇以聊天",
                 "Remove topic": "移除主題",
                 "Add repositories, files, and spaces": "添加倉庫、文件和空間",
+                "Add files, and spaces": "添加文件和空間",
                 "Upload from computer": "上傳本機文件",
                 "Files and folders": "文件和文件夾",
                 "Spaces…": "空間…",
@@ -1988,7 +2001,7 @@ I18N["zh-TW"]["orgs-public"] = { // 組織公共部分
 I18N["zh-TW"]["page-dashboard"] = { // 已登錄的首頁 - 儀表板（含組織）
     "static": { // 靜態翻譯
         // 頂部 GPT 聊天窗口
-        "Ask anything": "詢問任何事",
+        "Ask anything or type @ to add context": "詢問任何問題或輸入 @ 來添加上下文",
         "Ask": "詢問",
         "Send": "發送",
         "Feedback": "反饋",
@@ -2031,6 +2044,8 @@ I18N["zh-TW"]["page-dashboard"] = { // 已登錄的首頁 - 儀表板（含組�
         "Agent sessions to include": "智能體任務包含",
         "View all": "查看全部",
         "Number of results": "結果數量",
+        "Maximum age of results": "結果最大年齡",
+        "No maximum": "無限制",
         "Pull request options": "拉取請求選項",
         "Pull requests to include": "拉取請求包含",
             "Authored": "由您創建",
@@ -2041,7 +2056,7 @@ I18N["zh-TW"]["page-dashboard"] = { // 已登錄的首頁 - 儀表板（含組�
         "Issues to include": "議題包含",
             "Assigned to me": "分配給我",
             "Involves me": "涉及我",
-        "Open in Copilot chat": "在 Copilot Chat 中打開",
+        "Open in Copilot Chat": "在 Copilot Chat 中打開",
         "Assign to Copilot": "分配給 Copilot",
         "uses AI. Check for mistakes.": "使用 AI。請檢查錯誤。",
 
@@ -2187,6 +2202,7 @@ I18N["zh-TW"]["page-dashboard"] = { // 已登錄的首頁 - 儀表板（含組�
         // 提要篩選
         "Filter": "篩選器",
             "Feed filters": "提要篩選器",
+            "Organization feed filters": "組織提要篩選器",
             "Events": "事件",
                 "Activity you want to see on your feed": "您想在提要上看到的活動",
             "Announcements": "公告",
@@ -2201,6 +2217,7 @@ I18N["zh-TW"]["page-dashboard"] = { // 已登錄的首頁 - 儀表板（含組�
                 "Repositories that are created or forked by people": "由人們創建或複刻的倉庫",
             "Repository activity": "倉庫活動",
                 "Issues and pull requests from repositories": "來自倉庫的議題和拉取請求",
+                "Issues, pull requests, and contributions from repositories": "來自倉庫的議題、拉取請求和貢獻",
             "Follows": "關注",
                 "Who people are following": "人們在關注誰",
             "Recommendations": "推薦",
@@ -2417,6 +2434,7 @@ I18N["zh-TW"]["page-dashboard"] = { // 已登錄的首頁 - 儀表板（含組�
         [/Good evening, ([^ ]+)!/, "晚上好，$1！"],
         [/Switch dashboard: ([^ ]+)/, "切換儀表板：$1"],
         [/(.+)\#(\d+) · Opened by ([^ ]+) ·/, "$1#$2 · 打開者 $3"],
+        [/(\d+) characters remaining/, "還可輸入 $1 個字符"],
     ],
     "title": {
         "static": {
@@ -2495,7 +2513,7 @@ I18N["zh-TW"]["page-profile-public"] = { // 個人首頁（含組織）
                     "inaccessible": "已刪庫",
                     "Merged without a review": "未經審查就合併",
                 // Pull Shark
-                    "Pull Shark": "鯊魚拉",
+                    "Pull Shark": "合縱連橫",
                     "Bronze unlocked": "青銅已解鎖",
                     "Bronze and Silver unlocked": "青銅和白銀已解鎖",
                     "· First unlocked": "· 首次解鎖於",
@@ -2510,16 +2528,16 @@ I18N["zh-TW"]["page-profile-public"] = { // 個人首頁（含組織）
                     "⭐️ 512 stars": "⭐️ 512 個星標",
                     "⭐️ 4096 stars": "⭐️ 4096 個星標",
                 // Pair Extraordinaire
-                    "Pair Extraordinaire": "非凡搭檔",
+                    "Pair Extraordinaire": "珠璧聯輝",
                     "Unlocked": "解鎖於",
                     "Coauthored with": "與下列用戶共同合作",
                     "Coauthored with an unknown user": "與未知用戶共同合作",
                 // Quickdraw
-                    "Quickdraw": "快速關閉",
+                    "Quickdraw": "電光石火",
                     "Gitty up!": "趕快開始！",
                     "Closed within 5 minutes of opening": "在打開的 5 分鐘內關閉",
                 // Galaxy Brain
-                    "Galaxy Brain": "銀河大腦",
+                    "Galaxy Brain": "天工慧心",
                     "2nd accepted answer": "2 個答案被接受",
                     "8th accepted answer": "8 個答案被接受",
                     "16th accepted answer": "16 個答案被接受",
@@ -2660,7 +2678,7 @@ I18N["zh-TW"]["page-profile"] = { // 個人首頁
             "Pinned": "已置頂",
             "Top repositories": "置頂的倉庫",
             "Popular repositories": "熱門倉庫",
-            "You don't have any public repositories yet.": "你還沒有公共倉庫。",
+            "You don't have any public repositories yet.": "您還沒有公共倉庫。",
 
             "Learn how we count contributions": "瞭解我們如何計算貢獻",
             "Contribution settings": "貢獻設置",
@@ -4263,6 +4281,7 @@ I18N["zh-TW"]["settings/billing"] = { // 設置 - 賬單和計劃
             "Next payment due": "下一次應付款",
 
             "Subscriptions": "訂閱",
+                "Copilot Student": "Copilot 學生",
                 "Manage subscriptions": "管理訂閱",
                 "per": "/",
                 "month": "月",
@@ -4455,6 +4474,7 @@ I18N["zh-TW"]["settings/billing"] = { // 設置 - 賬單和計劃
 
             // 獲取使用情況報告
                 "Premium requests usage report": "高級請求使用報告",
+                "Get premium request usage report": "獲取高級請求使用報告",
                     "Detailed per-user breakdown of premium requests consumed.": "詳細列出每位用戶消耗的高級請求數量。",
                 "Legacy usage report": "舊版使用報告",
 
@@ -4873,6 +4893,7 @@ I18N["zh-TW"]["settings/billing"] = { // 設置 - 賬單和計劃
             const translatedDate = dateRegExp.reduce((acc, [pattern, replacement]) => acc.replace(pattern, replacement), p1);
             return `過去 45 天內每用戶高級請求明細。${translatedDate} 日落`;
         }],
+        [/of (\d+) included/, "/$1"], // 高級請求總數
 
         // billing 概況頁面
         [/(?:Gross metered usage|Included usage discounts) for (.+) - (.+).$/, (match, p1, p2) => { // 概況下方小字，過於囉嗦直接省略
@@ -4883,6 +4904,9 @@ I18N["zh-TW"]["settings/billing"] = { // 設置 - 賬單和計劃
             const translatedP2 = dateRegExp.reduce((acc, [pattern, replacement]) => acc.replace(pattern, replacement), p2);
             return `${translatedP1}-${translatedP2}`;
         }],
+        // 訂閱相關
+        [/^(\$\d+(\.\d+)?) off$/, "$1 減免"],
+        [/· (\d+) years? remaining/, " · 剩餘 $1 年"],
         //[/Included usage discounts for (.+) - (.+)./, (match, p1, p2) => {
         //    const translatedP1 = I18N["zh-TW"]["public"]["time-regexp"][p1] || p1;
         //    const translatedP2 = I18N["zh-TW"]["public"]["time-regexp"][p2] || p2;
@@ -4891,6 +4915,7 @@ I18N["zh-TW"]["settings/billing"] = { // 設置 - 賬單和計劃
         [/([\d,]+) min used \/ ([\d,]+) min included/, "$1 / $2 分鐘"],
         //(\d+) min used \/ ([\d,+]) min included
         [/(\d+) GB used \/ (\d+) GB included/, "$1/$2 GB"],
+        [/Based on (\d+) additional premium requests? beyond your included usage./, "超額高級請求：$1"],
         // 當前包含用量 - 詳情 對話框
             [/Current usage for (.+) - (.+). Monthly quota resets in (\d+) day\(s\)./, (match, p1, p2, p3) => {
                 const dateRegExp = I18N["zh-TW"]["public"]["time-regexp"];
@@ -6132,6 +6157,7 @@ I18N["zh-TW"]["settings/copilot"] = { // 設置 - GitHub Copilot
                 "Copilot Chat in GitHub.com": "在 GitHub.com 中使用 Copilot Chat",
                     "You can use Copilot Chat in GitHub.com. Copilot code review and preview features are only available for paid licenses.": "您可以在 GitHub.com 中使用 Copilot Chat。Copilot 程式碼審查和預覽功能僅適用於付費版。",
                     "You can use Copilot Chat in GitHub.com. Preview features are only available for paid licenses.": "您可以在 GitHub.com 中使用 Copilot Chat。預覽功能僅適用於付費版。",
+                    "You can use Copilot Chat in GitHub.com and Copilot for pull requests. Preview features are only available for paid licenses.": "您可以在 GitHub.com 中使用 Copilot Chat 和 Copilot 拉取請求。預覽功能僅適用於付費版。",
                     "Learn more about Copilot in GitHub.com": "瞭解更多關於在 GitHub.com 中使用 Copilot 的信息",
                 "Editor preview features": "編輯器預覽功能",
                     "You can use preview features in your editor.": "您可以在編輯器中使用預覽功能。",
@@ -6149,6 +6175,7 @@ I18N["zh-TW"]["settings/copilot"] = { // 設置 - GitHub Copilot
                     "About GitHub Copilot privacy.": "關於 GitHub Copilot 隱私的信息。",
                 "Allow GitHub to use my data for AI model training": "允許 GitHub 將數據用於訓練 AI 模型",
                     "Allow GitHub, its affiliates and third parties to use my data, including Prompts, Suggestions, and Code Snippets, for AI model training. More information in the": "允許GitHub、其關聯公司和第三方使用我的數據，包括提示、建議和程式碼片段，以訓練 AI 模型。更多信息請查看",
+                    "Allow GitHub to collect and use my Inputs, Outputs, and associated context to train and improve AI models. Read more in the": "允許 GitHub 收集並使用我的輸入、輸出、交互上下文以訓練並提升 AI 模型。更多信息在",
                 "Copilot can search the web": "網絡搜索",
                     "Copilot can answer questions about new trends and give improved answers, via Bing. See": "Copilot 可以回答有關新趨勢的問題並給出改進的答案，通過必應。請參閱",
                     "Microsoft Privacy Statement": "微軟隱私聲明",
@@ -6159,7 +6186,7 @@ I18N["zh-TW"]["settings/copilot"] = { // 設置 - GitHub Copilot
                         "You will have access to the feature": "您將能夠訪問此功能",
                         "You won’t have access to the feature": "您將不能訪問此功能",
                 "Learn more about how GitHub Copilot serves OpenAI GPT-5-Codex and confirm compatibility with your IDE in our documentation.": "瞭解更多關於 GitHub Copilot 如何為 OpenAI GPT-5-Codex 提供服務，並確認與您的 IDE 的兼容性。",
-                "Dashboard entry point": "儀表板入口",
+                "Dashboard Entry Point": "儀表板入口",
                     "Allows instant chatting when landing on GitHub.com": "允許登錄 GitHub.com 時即時聊天",
                 "Copilot code review": "Copilot 程式碼審查",
                     "Use Copilot to": "使用 Copilot",
@@ -6185,6 +6212,7 @@ I18N["zh-TW"]["settings/copilot"] = { // 設置 - GitHub Copilot
             "Your GitHub Copilot setup is incomplete. Select your preferences below to start using GitHub Copilot.": "您的 GitHub Copilot 設置不完整。請在下面選擇您的偏好，開始使用 GitHub Copilot。",
 
             "GitHub Copilot Pro is active for your account": "您的 GitHub Copilot Pro 帳戶已激活",
+            "GitHub Copilot Student is active for your account": "您的 GitHub Copilot 學生帳戶已激活",
                 "You currently have an active": "您當前擁有有效的",
                 "Copilot Pro subscription": "GitHub Copilot Pro 訂閱",
                 "Get started by installing the extension in your preferred IDE.": "首先在您首選的 IDE 中安裝擴展。",
@@ -6216,12 +6244,18 @@ I18N["zh-TW"]["settings/copilot"] = { // 設置 - GitHub Copilot
                     "personalized to a codebase.": "，個性化程式碼。",
                 "Copilot in GitHub Desktop": "在 GitHub Desktop 中使用",
                     "GitHub Copilot for assistance in GitHub Desktop": "在 GitHub Desktop 中獲得 Copilot 的協助",
+                "Copilot can search the web using model native search": "使用模型原生搜索",
+                    "Copilot can answer questions using a model's built-in search capabilities.": "Copilot 可以使用模型內置搜索功能回答。",
                 "Automatic Copilot code review": "自動 Copilot 程式碼審查",
                     "Copilot will automatically review your pull requests.": "Copilot 將自動審查您的拉取請求。",
                     "Learn more about configuring automatic code reviews.": "瞭解如何配置自動程式碼審查。",
                 "Copilot coding agent": "Copilot 編程智能體",
                     "With Copilot coding agent, you can delegate tasks to Copilot, freeing you to focus on the creative, complex, and high-impact work that matters most. Simply assign an issue to Copilot, wait for the agent to request your review, then leave feedback on the pull request to iterate.": "使用 Copilot 編程智能體，您可以將任務委託給 Copilot，從而讓您專注於最具創造性的、複雜且影響深遠的工作。只需將問題分配給 Copilot，等待智能體請求您審查，然後在拉取請求中留下反饋以進行迭代。",
                     "Delegate tasks to Copilot coding agent in repositories where it is enabled": "將任務委託給已啟用 Copilot 編程智能體的倉庫",
+                "Copilot Memory": "Copilot 記憶",
+                    "to remember repository context across Copilot agent interactions.": "在 Copilot 智能體交互過程中記住程式碼倉庫上下文。",
+                    "This preview is governed by": "此預覽受此約束：",
+                    "GitHub's pre-release terms": "GitHub 預發行條款",
                 "MCP servers in Copilot": "Copilot 中的 MCP 服務器",
                     "Connect MCP servers to Copilot in all Copilot editors and Coding Agent.": "在所有 Copilot 編輯器和編程智能體中連接 MCP 服務器。",
                 // Grok
@@ -6288,6 +6322,7 @@ I18N["zh-TW"]["settings/copilot"] = { // 設置 - GitHub Copilot
         [/Upgrade for higher limits, premium models, AI reviews. Free responses reset in (\d+) days.?/, "升級以獲取更高的限制、高級模型和 AI 審核。免費額度將在 $1 天內重置。"], // 免費版額度
         [/You can use the latest (.+) model\./, "您可以使用最新的 $1 模型。"],
         [/Learn more about how GitHub Copilot serves (.+)\./, "瞭解更多關於 GitHub Copilot 如何為 $1 提供服務。"],
+        [/Your GitHub Copilot subscription will renew in (\d+) days?./, "您的 GitHub Copilot 訂閱將在 $1 天后續訂。"],
     ],
     "title": {
         "static": {
@@ -8124,7 +8159,7 @@ I18N["zh-TW"]["repository-public"] = { // 倉庫 - 公共部分
             "Actions": "操作",
             "Projects": "專案",
             "Models": "模型",
-            "Security": "安全",
+            "Security and quality": "安全和質量",
             "Insights": "洞察",
             "Settings": "設置",
 
@@ -8160,6 +8195,7 @@ I18N["zh-TW"]["repository-public"] = { // 倉庫 - 公共部分
                     //[/This user has been invited to collaborate on the ([^ ]+) repository./, "該用戶已被邀請在 $1 倉庫上進行協作。"],
                 "Pick your reaction": "選擇您的表情",
                 "Copy link": "複製鏈接",
+                "Copy Markdown": "複製為 Markdown",
                 "Quote reply": "引用回覆",
                 "Reference in new issue": "引用到新議題",
                     // 引用到新議題 對話框
@@ -8169,6 +8205,7 @@ I18N["zh-TW"]["repository-public"] = { // 倉庫 - 公共部分
                     "Select repository": "選擇倉庫",
                     "Repository:": "倉庫：",
                     "No matching repositories.": "沒有匹配的倉庫。",
+                "Pin": "置頂",
                 "Report content": "舉報內容",
                 "Report": "舉報",
                 // 評論刪除提醒
@@ -8721,6 +8758,9 @@ I18N["zh-TW"]["repository"] = { // 倉庫頁面 /<user-name>/<repo-name>/
 
                 // 提交欄 GitHub Action
                 "All checks have passed": "已通過所有檢查",
+                "View status": "查看狀態",
+                "What's new": "新變化",
+                "Switch to the classic experience": "切換到經典體驗",
 
 
                 // 關注 & 訂閱通知設置 下拉菜單
@@ -8816,6 +8856,7 @@ I18N["zh-TW"]["repository"] = { // 倉庫頁面 /<user-name>/<repo-name>/
                     "You can rename this fork's default branch to match in": "您可以重命名此複刻默認分支以匹配，在",
                     "branch settings": "分支設置",
 
+            "Draft a new release": "起草發行版",
             "branch": "分支",
             "branches": "分支",
             "tag": "標籤",
@@ -9245,6 +9286,8 @@ I18N["zh-TW"]["repository"] = { // 倉庫頁面 /<user-name>/<repo-name>/
         [/Successfully fetched and fast-forwarded from upstream ([^ ]+)\./, "成功從上游 $1 中獲取並快速轉發。"],
         [/Successfully discarded changes and synchronized branch to match upstream ([^ ]+)\./, "成功丟棄更改，並將分支與上游 $1 保持同步。"],
         ...I18N["zh-TW"]["repository-public"]["regexp"],
+        [/More than (\d+) unreleased commits since ([^ ]+)/, "$2 以來有超過 $1 個未發佈的提交"],
+        [/(\d+) unreleased commits since ([^ ]+)/, "$2 以來有 $1 個未發佈的提交"],
         [/commits by (.+)/, "由 $1 提交"],
         [/Signed-off-by: (.*)/, "簽字人：$1"], // TODO: 修復該詞條翻譯不生效問題
         [/Branch ([^ ]+) was renamed to ([^ ]+)./, "分支 $1 已更名為 $2。"],
@@ -10033,8 +10076,8 @@ I18N["zh-TW"]["repository/issues"] = { // 倉庫 - 議題頁面
                     "Has review state": "包含評審狀態",
                     "Exclude review": "排除評審狀態",
                     "No reviews": "無評審",
-                "Code language": "程式碼語言",
-                    "Has code language": "包含程式碼語言",
+                "Language": "程式碼語言",
+                    "Has language": "包含程式碼語言",
                     "Exclude language": "排除程式碼語言",
                 "Commit SHA": "提交 SHA",
                     "Has commit sha": "包含提交 SHA",
@@ -10378,8 +10421,10 @@ I18N["zh-TW"]["repository/issues"] = { // 倉庫 - 議題頁面
 
             "New label": "新建標籤",
                 "Label preview": "標籤預覽",
+                "Name": "名稱",
                 "Label name": "標籤名",
                 "Description": "描述",
+                "Optionally add a description": "可選添加描述",
                 "Description (optional)": "描述（可選）",
                 "Color": "顏色",
                     "Get a new color": "獲得新顏色",
@@ -10675,10 +10720,14 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
 
             "View status": "查看狀態",
             "Able to merge": "可以合併",
+            "Unable to merge": "無法合併",
             "Ready to merge": "準備合併",
                 "Merge status": "合併狀態",
                 "What's new": "新內容",
                 "Close merge status": "關閉",
+            "Merge conflicts": "合併衝突",
+            "Not planning to merge?": "不打算合併嗎？",
+            "Awaiting approval": "等待批准",
 
             // 程式碼 下拉菜單
                 "Code 55% faster with AI pair programming.": "與 AI 一起編程，寫程式碼速度提高55%。",
@@ -10937,6 +10986,7 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
             "added this to the": "添加到",
             "milestone": "里程碑",
             "review requested due to automatic review settings": "因設置自動審查",
+            "created this pull request from a session": "從任務創建拉取請求",
 
             //
             "This branch has not been deployed": "該分支尚未部署",
@@ -11359,7 +11409,7 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
             "Review in codespace": "在程式碼空間中審查",
             // "Review changes": "審查更改", // 使用 Selector 規則翻譯
                 // 下拉
-                "Finish your review": "完成審查",
+                "Finish your": "完成您的",
                     "Submit general feedback without explicit approval.": "未批准，並提出一般性反饋意見。",
                 "Approve": "批准",
                     "Submit feedback approving these changes.": "批准，並提出反饋意見。",
@@ -11376,6 +11426,12 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
                     // 頂部提醒
                         "You need to leave a comment indicating the requested changes.": "您需要留下評論，說明所要求的更改。",
                 "Cancel review": "取消審核",
+                "Commit suggestions": "提交建議",
+                "Discard batch": "放棄批處理",
+                    "Discard batch?": "放棄批處理？",
+                    "Are you sure you want to discard this batch? This will remove all": "您確定要放棄此批處理嗎？",
+                    "from the batch.": "將從批處理中移除。",
+                    "Discard": "放棄",
                 "pending": "條待處理",
                 "comment": "評論",
                 "comments": "評論",
@@ -11412,6 +11468,9 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
             // 大型拉取請求提示
             "This page has been optimized for large pull requests. Some browser features (like Find on Page or Select All) may not work as expected.": "此頁面已針對大型拉取請求進行了優化。某些瀏覽器功能（如頁面查找或全選）可能無法正常工作。",
                 "Switch to single file mode": "切換至單文件模式",
+            "Due to the size of this pull request, only one file can be shown at a time.": "由於此拉取請求的大小，一次只能顯示一個文件。",
+                "To view all files in a single page,": "要在單個頁面上查看所有文件，",
+                "try a new experimental mode": "請嘗試一種新的實驗模式",
 
             "These merge commits were added into this branch cleanly.": "這些合併提交已被幹淨利落地添加到該分支中。",
                 "There are no new changes to show.": "沒有任何新的變化。",
@@ -11457,6 +11516,10 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
                 "Sign off and commit changes": "簽署並提交更改",
                     "Applying commit...": "正在應用提交…",
 
+                "Apply suggestions": "應用建議",
+                    "Suggestions to apply": "待應用的建議",
+                    "There was an error trying to commit changes.": "嘗試提交更改時出錯。",
+                
                 "This diff has recently been updated.": "該差異最近已更新。",
                 "Refresh and try again.": "刷新並重試。",
 
@@ -11469,9 +11532,12 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
                 "Collapse file tree": "摺疊文件樹",
                 "Expand file tree": "展開文件樹",
 
+                "Select commits to view": "選擇要查看的提交",
                 "All changes": "所有更改",
                 "All commits": "所有提交",
                 "Changes since your last review": "自您上次審核以來的更改",
+                "No previous review found": "未找到之前的審核",
+                "Select a range of commits": "選擇一個提交範圍",
                 "Specific commit…": "特定提交…",
                     "Pick one or more commits": "選擇多個提交",
                     "Clear selection": "清除選擇",
@@ -11531,6 +11597,12 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
                 "Filter comments": "篩選評論",
                     "Show resolved comments": "顯示已解決評論",
                     "Show outdated comments": "顯示陳舊的評論",
+                    "Filter by": "篩選條件",
+                    "Hide resolved comments": "隱藏已解決評論",
+                    "Hide outdated comments": "隱藏陳舊的評論",
+                    "Jump to the comment in the diff": "跳轉到差異中的評論",
+                    "Showing": "顯示",
+                    "of": "條中的",
 
                 "No comments on changes yet": "還沒有評論",
                     "Comments will show up here as soon as there are some.": "評論將在此顯示。",
@@ -11651,6 +11723,7 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
     "regexp": [ // 正則翻譯
         [/The (\d+) commits? from this branch will be rebased and added to the base branch./, "該分支的 $1 次提交將變基並添加到基本分支。"],
         [/([^ ]+):([^ ]+)% was force-pushed and no longer has any new commits./, "$1:$2 分支被強制推送，現在沒有新的提交。"], // 放這裡是因為跟現有詞條衝突
+        [/(\d+) pending reviews?/, "$1 名待審者"],
         // 建議更改（詞條打架移動至此）
         [/on this commit as ([^@]+@[^\n]+)/, "該提交以 $1 身份"],
         // Dependabot 打開的拉取請求
@@ -11776,6 +11849,8 @@ I18N["zh-TW"]["repository/pull"] = { // 倉庫 - 某個拉取請求頁面
 
         // 建議更改
         //[/on this commit as ([^@]+@[^\n]+)/, "提交，身份為 $1"],
+        [/Remove suggestion from (.+)/,"從 $1 中移除建議"],
+        [/suggestions?/, "個建議"],
 
         // Copilot
         [/Copilot has encountered an internal error. If the problem persists, please contact GitHub Support, including the request ID `([^ ]+)`. To retry, leave a comment on this pull request asking Copilot to try again./, "Copilot 遇到了內部錯誤。如果問題仍然存在，請聯繫 GitHub 支持，並附上請求 ID `$1`。要重試，請在此拉取請求中發表評論，要求 Copilot 再試一次。"],
@@ -13497,6 +13572,7 @@ I18N["zh-TW"]["repository/actions"] = { // 倉庫 - 操作頁面
             "This workflow is": "此工作流程正在等待維護者",
                 "awaiting approval": "批准",
                 "from a maintainer in": "在",
+            "Approve and run": "批准並運行",
             "Enable workflow": "啟用工作流程",
                 // 頂部提醒
                     "Workflow enabled successfully.": "工作流程已成功啟用。",
@@ -16016,6 +16092,9 @@ I18N["zh-TW"]["repository/tasks"] = {
         "Archive session": "存檔任務",
             "Are you sure you want to archive this session?": "您確定要存檔此任務嗎？",
             "Yes, archive": "確定",
+
+        "Diff": "差異",
+        "Create pull request": "創建拉取請求",
         
         "This pull request was merged. To continue iterating,": "此拉取請求已合併。若要繼續迭代，",
             "start a new session": "請開始一個新會話",
@@ -17055,10 +17134,15 @@ I18N["zh-TW"]["repository/settings"] = { // 倉庫設置 - 通常 /<user-name>/<
                 "A repository with LFS content cannot be used as a template.": "帶有 LFS 內容的倉庫不能作為模板使用。",
                 "Learn more about template repositories": "瞭解更多關於模板庫的信息",
 
+            "Commits": "提交",
                 "Require contributors to sign off on web-based commits": "要求貢獻者在基於 Web 的提交上籤署",
-                "Enabling this setting will require contributors to sign off on commits made through GitHub’s web interface. Signing off is a way for contributors to affirm that their commit complies with the repository's terms, commonly the": "啟用此設置將要求貢獻者簽署通過 GitHub 的 Web 界面所做的提交。簽署是貢獻者確認他們的提交符合倉庫條款的一種方式，通常是",
-                "Developer Certificate of Origin (DCO)": "開發者來源證書（DCO）",
-                "Learn more about signing off on commits": "瞭解更多關於簽署提交的信息",
+                    "Enabling this setting will require contributors to sign off on commits made through GitHub’s web interface. Signing off is a way for contributors to affirm that their commit complies with the repository's terms, commonly the": "啟用此設置將要求貢獻者簽署通過 GitHub 的 Web 界面所做的提交。簽署是貢獻者確認他們的提交符合倉庫條款的一種方式，通常是",
+                    "Developer Certificate of Origin (DCO)": "開發者來源證書（DCO）",
+                    "Learn more about signing off on commits": "瞭解更多關於簽署提交的信息",
+                "Allow comments on individual commits": "允許對單個提交發表評論",
+                    "Enabling this setting will allow anyone who can view this repository to add": "啟用此設置後，任何能查看該倉庫的人都可以添加",
+                    "commit comments": "提交評論",
+                    ". Existing commit comments are not affected by this setting and will remain viewable, editable, and deletable.": "。現有的提交評論不受此設置影響，依然可以查看、編輯和刪除",
 
             "This setting is enabled on the upstream repository. Disabling this setting may block commits from being merged upstream.": "此設置在上游倉庫中啟用。禁用此設置可能會阻止提交向上遊合併。",
 
@@ -17274,8 +17358,10 @@ I18N["zh-TW"]["repository/settings"] = { // 倉庫設置 - 通常 /<user-name>/<
                 "If you decide to make this repository public in the future, it will not be possible to restore these stars and watchers and this will affect its repository rankings.": "即使您決定將來公開此倉庫，也無法恢復這些星標者和關注者，這將影響其倉庫排名。",
                 "Dependency graph and Dependabot alerts will remain enabled with permission to perform read-only analysis on this repository.": "依賴項關係圖和 Dependabot 警報將保持啟用，並有權限對該倉庫進行只讀分析。",
                 "Dependency graph and Dependabot alerts will remain enabled with permission to perform read-only analysis on this repository. Any custom Dependabot alert rules will be disabled unless GitHub Advanced Security is enabled for this repository.": "依賴項關係圖和 Dependabot 警報將繼續啟用，並允許對該倉庫執行只讀分析。除非為該倉庫啟用了 GitHub 高級安全功能，否則任何自定義的 Dependabot 警報規則都將被禁用。",
+                "Any custom Dependabot alert rules will be disabled unless GitHub Advanced Security is enabled for this repository.": "除非為該倉庫啟用了 GitHub 高級安全，否則任何自定義的 Dependabot 警報規則都將被禁用。",
                 "Code scanning will become unavailable.": "程式碼掃描將變得不可用。",
                 "Current forks will remain public and will be detached from this repository.": "當前的複刻將保持公開，並將從該倉庫中分離出來。",
+                "Advanced Security will be disabled.": "高級安全將被禁用。",
                 "Make this repository private": "將此倉庫設為私有",
                 "I have read and understand these effects": "我已閱讀並理解這些影響",
 
@@ -20749,6 +20835,9 @@ I18N["zh-TW"]["notifications"] = { // 通知頁面
             "filter by notification reason": "按通知原因篩選",
             "filter by notification author": "按通知作者篩選",
             "filter by organization": "按組織篩選",
+        "Sort by:": "排序：",
+            "Newest to oldest": "從新到舊",
+            "Oldest to newest": "從舊到新",
         "Group by:": "分組：",
         "Group by: Date": "分組：日期",
         "Group by: Repository": "分組：倉庫",
@@ -21438,7 +21527,111 @@ I18N["zh-TW"]["issues"] = { // 議題頁面
         },
     },
 };
-I18N["zh-TW"].pulls = I18N["zh-TW"].issues;
+
+I18N["zh-TW"]["pulls"] = { // 拉取請求頁面
+    "static": {
+        ...I18N["zh-TW"]["issues"]["static"],
+
+        // 上邊欄
+            "What's new": "新功能",
+            "Switch to the classic experience": "切換到經典視圖",
+            "Default view options": "默認視圖選項",
+            "Set as default view": "設為默認視圖",
+            "Default to this view when visiting /pulls": "訪問 /pulls 時默認使用此視圖",
+
+        "Inbox": "收件箱",
+            "Needs your review": "需要您的審查",
+                "Expand Needs your review": "展開“需要您的審查”選項卡",
+                "Collapse Needs your review": "摺疊“需要您的審查”選項卡",
+                "Pull requests that need your review will appear here.": "需要您審查的拉取請求將出現在這裡。",
+            "Needs action": "需要操作",
+                "Expand Needs action": "展開“需要操作”選項卡",
+                "Collapse Needs action": "摺疊“需要操作”選項卡",
+                "Pull requests with failing checks, merge conflicts, or required changes will appear here.": "檢查失敗、存在合併衝突或需要更改的拉取請求將出現在這裡。",
+            "Ready to merge": "準備合併",
+                "Expand Ready to merge": "展開“準備合併”選項卡",
+                "Collapse Ready to merge": "摺疊“準備合併”選項卡",
+                "Pull requests that are ready to merge will appear here.": "準備合併的拉取請求將出現在這裡。",
+            "Needs your teams' review": "需要您團隊的審查",
+                "Expand Needs your teams' review": "展開“需要您團隊的審查”選項卡",
+                "Collapse Needs your teams' review": "摺疊“需要您團隊的審查”選項卡",
+                "Pull requests that need your teams' review will appear here.": "需要您團隊審查的拉取請求將出現在這裡。",
+            "All caught up": "全部已處理",
+            "When a pull request needs your review or attention, it'll appear here.": "當一個拉取請求需要您的審查或關注時，它將出現在這裡。",
+            "Awaiting approval": "等待批准",
+
+        "Authored by me": "由我創建",
+        "Involves me": "涉及我",
+
+        // 收件箱右上角
+            "Select repositories": "選擇倉庫",
+                "Select all": "全選",
+                "Select": "選擇",
+                "Loading repositories...": "加載倉庫中...",
+                "Use the search to find specific items": "使用搜索查找特定專案",
+                "Search or filter": "搜索或篩選",
+                // "Fork": "複刻",
+                    "Exclude fork": "排除複刻",
+                "Mirror": "鏡像",
+                    "Exclude mirror": "排除鏡像",
+                "License": "許可證",
+                    "Exclude license": "排除許可證",
+                "Visibility": "可見性",
+                    "Exclude visibility": "排除可見性",
+                    "Internal": "內部",
+                "Created": "已創建",
+                "Total forks": "複刻總數",
+                "Total good-first issues": "好的首發議題總數",
+                "Has": "包含文件",
+                "Total help-wanted issues": "求助議題總數",
+                "License": "許可證",
+                "Mirror": "鏡像",
+                "Size (Kb)": "大小 (Kb)",
+                "Sponsorable": "可接受贊助",
+                "Text": "文本",
+                "Total topics": "主題總數",
+                "Template": "模板",
+                "Topic": "話題",
+                "Visibility": "可見性",
+                "Admin Access": "管理員訪問權限",
+                "Contributions": "貢獻",
+
+        // 搜索結果框上邊欄
+            "result": "個結果",
+            "results": "個結果",
+            "Comfortable display density": "舒適視圖",
+            "Compact display density": "緊湊視圖",
+
+        // 搜索結果框
+            "Enter a query to start searching.": "輸入查詢以開始搜索。",
+            "No pull requests matched your search.": "沒有拉取請求匹配您的搜索。",
+            "Try a different search query.": "嘗試不同的搜索查詢。",
+            "Learn more about searching and filtering pull requests.": "瞭解更多關於搜索和過濾拉取請求的信息。",
+
+        // 視圖
+            "No saved views": "沒有保存的視圖",
+            "Change icon": "更改圖標",
+            "Apply": "應用",
+            "Title can not be empty": "標題不能為空",
+            "Query can not be empty": "查詢不能為空",
+            "Discard changes": "放棄更改",
+            "Are you sure you want to discard changes?": "您確定要放棄更改嗎？",
+            "Discard": "放棄",
+            "Saved view menu": "已保存視圖菜單",
+            "Saved view menu (update available)": "已保存視圖菜單（更新可用）",
+            "Update view with current query": "使用當前查詢更新視圖",
+    },
+    "regexp": [
+        ...I18N["zh-TW"]["issues"]["regexp"],
+        // 收件箱右上角
+        [/(\d+) 個倉庫 selected/, "已選擇 $1 個倉庫"],
+        [/Last month/, "上個月"],
+        [/Last 3 months/, "近 3 個月"],
+        [/Last year/, "去年"],
+        [/Any time/, "任意時間"],
+    ],
+}
+
 
 I18N["zh-TW"]["repos"] = {
     "static": {
@@ -27788,7 +27981,7 @@ I18N["zh-TW"]["repository/actions/metrics/performance"] = {
     },
     "regexp": [
         ...I18N["zh-TW"]["repo-actions-merics-public"]["regexp"],
-        [/(Average run time of|Average queue time of|Failure rate across|Total minutes used across failed) jobs in this organization for (current week \(mon-sun\)|current month|last month|last 30 days|last 90 days|last year|custom)/, function(all, type, period){
+        [/(Average run time of|Average queue time of|Failure rate across|Total minutes used across failed) jobs in this repository for (current week \(mon-sun\)|current month|last month|last 30 days|last 90 days|last year|custom)/, function(all, type, period){
             var typeKey = {'Average run time of': '平均運行時長', 'Average queue time of': '平均等待時長', 'Failure rate across': '作業失敗率', 'Total minutes used across failed': '作業失敗次數'};
             var periodKey = {
                 "current week (mon-sun)": "本週（週一 ~ 週日）",
@@ -27799,7 +27992,7 @@ I18N["zh-TW"]["repository/actions/metrics/performance"] = {
                 "last year": "最近一年",
                 "custom": "自定義時間段",
             };
-            return periodKey[period] + '該組織所有工作流程的' + typeKey[type];
+            return periodKey[period] + '該倉庫所有工作流程的' + typeKey[type];
         }],
         [/(\d+)h (\d+)m (\d+)s/, "$1時$2分$3秒"],
         [/(\d+)m (\d+)s/, "$1分$2秒"],
