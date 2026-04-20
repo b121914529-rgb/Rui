@@ -6365,6 +6365,8 @@ I18N["zh-CN"]["settings/copilot"] = { // 设置 - GitHub Copilot
                     "to remember repository context across Copilot agent interactions.": "在 Copilot 智能体交互过程中记住代码仓库上下文。",
                     "This preview is governed by": "此预览受此约束：",
                     "GitHub's pre-release terms": "GitHub 预发行条款",
+                "Copilot cloud agent": "Copilot 云端智能体",
+                "Delegate tasks to Copilot cloud agent in repositories where it is enabled": "在已启用 Copilot 云端智能体的仓库中，将任务委派给它",
                 "MCP servers in Copilot": "Copilot 中的 MCP 服务器",
                     "Connect MCP servers to Copilot in all Copilot editors and Coding Agent.": "在所有 Copilot 编辑器和编程智能体中连接 MCP 服务器。",
                 // Grok
@@ -6385,7 +6387,7 @@ I18N["zh-CN"]["settings/copilot"] = { // 设置 - GitHub Copilot
                     "If enabled, you can share individually owned": "若启用，您可以分享个人拥有的",
                     "Copilot Spaces": "Copilot 空间",
                     ". When disabled, you cannot share individual spaces.":"。当禁用时，您无法分享个人空间。",
-                
+
                 "Dashboard Entry Point": "仪表板入口",
                 "Allow GitHub to collect and use my Inputs, Outputs, and associated context to train and improve AI models. Read more in the": "允许 GitHub 收集和使用我的输入、输出及相关上下文，用于训练和改进 AI 模型。了解更多信息请参阅",
 
@@ -19252,7 +19254,7 @@ I18N["zh-CN"]["repository/settings/copilot/coding_agent"] = {
         "Internet access": "访问互联网",
             "Ensure that the agent only accesses approved network resources during code generation and execution.": "确保智能体在代码生成和执行过程中只访问已批准的网络资源。",
                 "Learn more about customizing network access": "了解更多",
-            
+
             "With Copilot coding agent, developers can delegate tasks to Copilot, freeing them to focus on the creative, complex, and high-impact work that matters most. Assign a task to Copilot, wait for the agent to request review, then leave feedback on the pull request to iterate.": "借助 Copilot 编程智能体，开发者可以将任务委托给 Copilot，从而有更多时间专注于最重要的创造性、复杂和高影响力的工作。只需将任务分配给 Copilot，等待请求代码审查，然后在拉取请求上留下反馈，进行迭代即可。",
             "With": "借助",
             "Copilot coding agent": "Copilot 编程智能体",
@@ -25487,7 +25489,7 @@ I18N["zh-CN"]["orgs/settings/org_roles"] = { // 组织设置 - 组织角色
             "Maintain": "维护",
             "Admin": "管理员",
             "Read": "只读",
-            
+
             "Issue and Pull Request": "议题和拉取请求",
                 "• Assign or remove a user": "• 分配或移除用户",
                 "• Add or remove a label": "• 添加或移除标签",
@@ -25709,7 +25711,7 @@ I18N["zh-CN"]["orgs/settings/member_privileges"] = { // 组织设置 - 成员权
                         "Base permission updated to \"Read\" for projects.": "项目的基本权限已更新为 “只读”。",
                         "Base permission updated to \"Write\" for projects.": "项目的基本权限已更新为 “可写”。",
                         "Base permission updated to \"Admin\" for projects.": "项目的基本权限已更新为 “管理员”。",
-                
+
                 "Projects created by members will default to the selected role below.": "成员创建的项目将默认为下面选定的角色。",
 
                 "App access requests": "应用访问请求",
