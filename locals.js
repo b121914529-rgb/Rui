@@ -6350,6 +6350,9 @@ I18N["zh-CN"]["settings/copilot"] = { // 设置 - GitHub Copilot
                     "If enabled, you can share individually owned": "若启用，您可以分享个人拥有的",
                     "Copilot Spaces": "Copilot 空间",
                     ". When disabled, you cannot share individual spaces.":"。当禁用时，您无法分享个人空间。",
+                
+                "Dashboard Entry Point": "仪表板入口",
+                "Allow GitHub to collect and use my Inputs, Outputs, and associated context to train and improve AI models. Read more in the": "允许 GitHub 收集和使用我的输入、输出及相关上下文，用于训练和改进 AI 模型。了解更多信息请参阅",
 
 
 
